@@ -1,4 +1,5 @@
-/* PYPTEST - Complete Application Engine (All 16 Menu Items, 75+ Exams, 6 Themes & Full Hindi-English Toggle) */
+
+/* PYPTEST - Complete Application Engine (All 16 Menu Items, 75+ Exams, Themes & Full Hindi-English Support) */
 
 let siteConfig = null;
 let currentSlide = 0;
@@ -9,21 +10,21 @@ const founderSlidesBilingual = {
     en: [
         {
             title: "Founder's Note • Page 1",
-            body: "In villages and small towns, dreams are always bigger than resources. No proper guidance, no expensive coaching—just one belief that if students get the right direction and authentic question papers, anyone can succeed.<br><br><strong>PYPTEST</strong> was started with this mission so that every student in India gets the best Previous Year Papers and Mock Tests without any financial barrier."
+            body: "<p style='margin-bottom:12px;'>In villages and small towns, dreams are always bigger than resources. No proper guidance, no expensive coaching—just one belief that if given the right direction and authentic question papers, every student can succeed.</p><p>PYPTEST was started with this very mission so that every student in India gets the best Previous Year Papers and Mock Tests without any financial barrier.</p>"
         },
         {
             title: "Our Mission • Page 2",
-            body: "More than just building a website, we are creating a clear roadmap for millions of aspirants who work hard day and night but struggle to understand the real exam pattern.<br><br>With accurate Hindi and English explanations for every paper, <strong>PYPTEST</strong> stands with every learner who says—<em>'I am ready, just show me the right path.'</em>"
+            body: "<p style='margin-bottom:12px;'>More than just building a website, we are creating a clear path for millions of aspirants who work hard day and night but struggle to understand the real exam pattern.</p><p>With accurate Hindi and English explanations for every question paper, PYPTEST stands with every student who says—'I am ready, just show me the right path.'</p>"
         }
     ],
     hi: [
         {
-            title: "Founder's Note • पृष्ठ 1",
-            body: "गाँव और छोटे शहरों में सपने हमेशा संसाधनों से बड़े होते हैं। न सही मार्गदर्शन, न महंगी कोचिंग—बस एक ही विश्वास कि अगर सही दिशा और असली प्रश्न पत्र मिल जाएं, तो हर विद्यार्थी सफलता पा सकता है।<br><br><strong>PYPTEST</strong> की शुरुआत इसी उद्देश्य से हुई है कि भारत के हर छात्र को बिना किसी आर्थिक बाधा के सर्वोत्तम Previous Year Papers और Mock Tests मिल सकें।"
+            title: "संस्थापक का संदेश • पृष्ठ 1",
+            body: "<p style='margin-bottom:12px;'>गाँव और छोटे शहरों में सपने हमेशा संसाधनों से बड़े होते हैं। न सही मार्गदर्शन, न महंगी कोचिंग—बस एक ही विश्वास कि अगर सही दिशा और असली प्रश्न पत्र मिल जाएं, तो हर विद्यार्थी सफलता पा सकता है।</p><p>PYPTEST की शुरुआत इसी उद्देश्य से हुई है कि भारत के हर छात्र को बिना किसी आर्थिक बाधा के सर्वोत्तम Previous Year Papers और Mock Tests मिल सकें।</p>"
         },
         {
-            title: "Our Mission • पृष्ठ 2",
-            body: "सिर्फ़ एक वेबसाइट बनाने से बढ़कर, हम उन लाखों अभ्यर्थियों के लिए एक स्पष्ट रास्ता बना रहे हैं जो दिन-रात मेहनत करते हैं लेकिन यह नहीं समझ पाते कि परीक्षा का असली पैटर्न क्या है।<br><br>हर प्रश्न पत्र की सटीक हिंदी और अंग्रेजी व्याख्या के साथ, <strong>PYPTEST</strong> हर उस छात्र के साथ खड़ा है जो कहता है—<em>'मैं तैयार हूँ, बस सही रास्ता दिखा दो।'</em>"
+            title: "हमारा मिशन • पृष्ठ 2",
+            body: "<p style='margin-bottom:12px;'>सिर्फ़ एक वेबसाइट बनाने से बढ़कर, हम उन लाखों अभ्यर्थियों के लिए एक स्पष्ट रास्ता बना रहे हैं जो दिन-रात मेहनत करते हैं लेकिन यह नहीं समझ पाते कि परीक्षा का असली पैटर्न क्या है।</p><p>हर प्रश्न पत्र की सटीक हिंदी और अंग्रेजी व्याख्या के साथ, PYPTEST हर उस छात्र के साथ खड़ा है जो कहता है—'मैं तैयार हूँ, बस सही रास्ता दिखा दो।'</p>"
         }
     ]
 };
@@ -42,15 +43,22 @@ document.addEventListener('DOMContentLoaded', async () => {
         renderFounderInfo();
     }
 
+    const searchInput = document.getElementById('searchInput');
+    if (searchInput) {
+        searchInput.addEventListener('input', searchExam);
+    }
+
     setSiteTheme(currentTheme);
     applyLanguage(currentLang);
 });
 
 function formatTwoToneBrand(htmlStr) {
-    return htmlStr.replace(/PYPTEST/g, 'PYP<span style="color:var(--accent); font-weight:800;">TEST</span>');
+    if (!htmlStr) return '';
+    return htmlStr.replace(/PYPTEST/g, '<b style="color:#000000; font-weight:800;">PYP</b><b style="color:#2563eb; font-weight:800;">TEST</b>');
 }
 
 function applyVisibilityControls() {
+    if (!siteConfig || !siteConfig.headerControls || !siteConfig.sections) return;
     const hc = siteConfig.headerControls;
     const sec = siteConfig.sections;
     setElDisplay('btnLogin', hc.loginButton.visible);
@@ -67,9 +75,28 @@ function setElDisplay(id, isVisible) {
     if (el) el.style.display = isVisible ? '' : 'none';
 }
 
+function toggleMenu() {
+    const sb = document.getElementById('sidebar');
+    const ov = document.getElementById('overlay');
+    if (sb) sb.classList.toggle('active');
+    if (ov) ov.classList.toggle('active');
+}
+
+function toggleFaq(el) {
+    if (!el) return;
+    const item = el.closest('.faq-item') || el.parentElement;
+    if (!item) return;
+    const ans = item.querySelector('.faq-a');
+    const isOpen = item.classList.toggle('active');
+    item.classList.toggle('open', isOpen);
+    if (ans) {
+        ans.style.display = isOpen ? 'block' : 'none';
+    }
+}
+
 function renderSidebarMenu() {
     const container = document.getElementById('dynamicSidebarItems');
-    if (!container || !siteConfig) return;
+    if (!container || !siteConfig || !siteConfig.sidebarMenu) return;
 
     const visibleItems = siteConfig.sidebarMenu.filter(item => item.visible);
     container.innerHTML = visibleItems.map((item, idx) => {
@@ -77,9 +104,10 @@ function renderSidebarMenu() {
             ? `<span class="${item.badge === 'FREE' ? 'pill-free' : 'pill-new'}">${item.badge}</span>`
             : '';
         const iconHtml = (typeof svgIcons !== 'undefined' && svgIcons[item.iconKey]) ? svgIcons[item.iconKey] : '';
+        const labelText = (currentLang === 'hi' && item.labelHi) ? item.labelHi : item.label;
         return `
             <a href="#sec-exams" class="sb-item ${idx === 0 ? 'active' : ''}" onclick="toggleMenu()">
-                <span style="display:flex; align-items:center; gap:11px;">${iconHtml} ${item.label}</span>
+                <span style="display:flex; align-items:center; gap:11px;">${iconHtml} ${labelText}</span>
                 ${badgeHtml}
             </a>
         `;
@@ -88,12 +116,12 @@ function renderSidebarMenu() {
 
 function renderExamCategories() {
     const tabsBox = document.getElementById('obTabs');
-    if (!tabsBox || !siteConfig) return;
+    if (!tabsBox || !siteConfig || !siteConfig.categories) return;
 
     const visibleCats = siteConfig.categories.filter(c => c.visible);
     tabsBox.innerHTML = visibleCats.map((cat, idx) => `
-        <button class="ob-tab ${idx === 0 ? 'active' : ''}" onclick="selectCat('${cat.id}', this)">
-            ${cat.name}
+        <button type="button" class="ob-tab ${idx === 0 ? 'active' : ''}" onclick="selectCat('${cat.id}', this)">
+            ${(currentLang === 'hi' && cat.nameHi) ? cat.nameHi : cat.name}
         </button>
     `).join('');
 
@@ -104,20 +132,20 @@ function renderExamCategories() {
 
 function renderExamCards(catId) {
     const grid = document.getElementById('examGrid');
-    if (!grid || !siteConfig) return;
+    if (!grid || !siteConfig || !siteConfig.exams) return;
 
     const visibleExams = siteConfig.exams.filter(ex => ex.cat === catId && ex.visible);
     grid.innerHTML = visibleExams.map(ex => `
         <a href="#sec-testseries" class="ob-card">
             <div class="ob-emblem" style="background:${ex.bg}; color:${ex.fg};">${ex.code}</div>
-            <span>${ex.name}</span>
+            <span>${(currentLang === 'hi' && ex.nameHi) ? ex.nameHi : ex.name}</span>
         </a>
     `).join('');
 }
 
 function selectCat(catId, btn) {
     document.querySelectorAll('.ob-tab').forEach(t => t.classList.remove('active'));
-    btn.classList.add('active');
+    if (btn) btn.classList.add('active');
     renderExamCards(catId);
 }
 
@@ -133,28 +161,31 @@ function searchExam() {
     const visibleCatIds = siteConfig.categories.filter(c => c.visible).map(c => c.id);
     const matches = siteConfig.exams.filter(ex =>
         ex.visible && visibleCatIds.includes(ex.cat) &&
-        (ex.name.toLowerCase().includes(q) || ex.code.toLowerCase().includes(q))
+        (ex.name.toLowerCase().includes(q) || ex.code.toLowerCase().includes(q) || (ex.nameHi && ex.nameHi.includes(q)))
     );
     const grid = document.getElementById('examGrid');
     if (grid) {
         grid.innerHTML = matches.map(ex => `
             <a href="#sec-testseries" class="ob-card">
                 <div class="ob-emblem" style="background:${ex.bg}; color:${ex.fg};">${ex.code}</div>
-                <span>${ex.name}</span>
+                <span>${(currentLang === 'hi' && ex.nameHi) ? ex.nameHi : ex.name}</span>
             </a>
         `).join('');
     }
 }
 
 function renderFounderInfo() {
-    const fp = siteConfig.founderProfile;
-    if (!fp) return;
+    const fp = (siteConfig && siteConfig.founderProfile) ? siteConfig.founderProfile : {
+        name: 'Kumar Rustam',
+        role: 'Founder & CEO, PYPTEST',
+        imageUrl: ''
+    };
     const nameEl = document.getElementById('founderNameDisplay');
     const roleEl = document.getElementById('founderRoleDisplay');
     const imgBox = document.getElementById('founderImgBox');
 
-    if (nameEl) nameEl.innerText = fp.name;
-    if (roleEl) roleEl.innerHTML = formatTwoToneBrand(fp.role);
+    if (nameEl) nameEl.innerText = fp.name || 'Kumar Rustam';
+    if (roleEl) roleEl.innerHTML = formatTwoToneBrand(fp.role || 'Founder & CEO, PYPTEST');
     if (imgBox) {
         if (fp.imageUrl && fp.imageUrl.trim() !== '') {
             imgBox.innerHTML = `<img src="${fp.imageUrl}" alt="${fp.name}">`;
@@ -203,25 +234,23 @@ function toggleSiteLanguage() {
 function applyLanguage(lang) {
     const btn = document.getElementById('langToggleBtn');
     const searchInput = document.getElementById('searchInput');
-    const obTitle = document.querySelector('.ob-title');
-    const tbTitle = document.querySelector('.tb-header h2');
-    const visionPill = document.querySelector('.vision-pill');
-    const visionHead = document.querySelector('.vision-heading');
-    const faqHead = document.querySelector('.faq-sec h2');
-    const installBtn = document.getElementById('btnInstall');
-    const loginBtn = document.getElementById('btnLogin');
-    const faqQ1 = document.getElementById('faqQ1');
-    const faqA1 = document.getElementById('faqA1');
-    const faqQ2 = document.getElementById('faqQ2');
-    const faqA2 = document.getElementById('faqA2');
 
-    if (lang === 'hi') {
-        if (btn) btn.classList.add('hindi-active');
-        if (searchInput) searchInput.placeholder = "परीक्षा, PYQ, मॉक टेस्ट खोजें...";
-        if (obTitle) obTitle.innerText = "अपनी परीक्षा चुनें";
-        if (tbTitle) tbTitle.innerText = "आपके लिए नई टेस्ट सीरीज़";
-        if (visionPill) visionPill.innerText = "हमारा विज़न";
-        if (visionHead) visionHead.innerHTML = "हर विद्यार्थी को मिले <span>सफलता का समान अवसर।</span>";
-        if (faqHead) faqHead.innerHTML = "अक्सर पूछे जाने वाले <span>सवाल</span>";
-        if (installBtn) installBtn.innerText = "📲 ऐप इंस्टॉल करें";
-        if (loginBtn) loginBtn.innerText = "लॉगिन / साइनअप";
+    if (btn) {
+        btn.classList.toggle('hindi-active', lang === 'hi');
+    }
+
+    document.querySelectorAll('[data-en]').forEach(el => {
+        const val = el.getAttribute('data-' + lang);
+        if (val) el.innerHTML = val;
+    });
+
+    if (searchInput) {
+        const ph = searchInput.getAttribute('data-' + lang + '-ph');
+        searchInput.placeholder = ph || (lang === 'hi' ? 'परीक्षा, PYQ, मॉक टेस्ट खोजें...' : 'Search Exams, PYQs, Test Series...');
+    }
+
+    renderSidebarMenu();
+    renderExamCategories();
+    updateSlideContent();
+}
+

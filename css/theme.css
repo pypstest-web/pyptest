@@ -1,4 +1,4 @@
-/* PYPTEST - Complete Theme Engine (6 Adaptive Color Themes, Night Mode, Contrast Shadows & Responsive Layout) */
+/* PYPTEST - Complete Theme File (6 Adaptive Color Themes, Night Mode, Contrast Card Shadows & Multi-Device Header) */
 
 :root {
     --bg-main: #f0f7ff;
@@ -239,7 +239,7 @@ header {
 .lang-toggle.hindi-active .lbl-e { color: var(--accent); }
 .lang-toggle.hindi-active .lbl-h { color: #ffffff; }
 
-/* Theme Color Swatches & Night Toggle inside Sidebar */
+/* Theme Color Swatches inside Sidebar */
 .theme-swatches {
     display: flex;
     align-items: center;
@@ -329,10 +329,7 @@ footer {
     color: var(--watermark);
 }
 
-body.theme-night .founder-real-sign svg { stroke: #f8fafc; }
-body.theme-night .founder-real-sign circle { fill: #f8fafc; }
-
-/* Responsive Breakpoints (Phone, Tablet, PC, Large TV) */
+/* Responsive Breakpoints (Phone, Tablet, PC, Large Smart TV) */
 @media (max-width: 640px) {
     header { flex-wrap: wrap; padding: 9px 12px; gap: 8px; }
     .logo { font-size: 18px; }

@@ -3,22 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PYPTEST.COM - Previous Year Papers, Mock Tests & Live Quizzes</title>
-    <link rel="stylesheet" href="css/theme.css?v=6">
-    <link rel="stylesheet" href="css/sidebar.css?v=6">
-    <link rel="stylesheet" href="css/sections.css?v=6">
-    <link rel="stylesheet" href="css/responsive.css?v=6">
+    <title>PYPTEST.COM - Previous Year Papers & Mock Tests</title>
+    <!-- 1. सभी CSS स्टाइल फ़ाइलें (Theme, Sidebar, Sections, Responsive) -->
+    <link rel="stylesheet" href="css/theme.css?v=30">
+    <link rel="stylesheet" href="css/sidebar.css?v=30">
+    <link rel="stylesheet" href="css/sections.css?v=30">
+    <link rel="stylesheet" href="css/responsive.css?v=30">
 </head>
 <body>
 
+    <!-- 2. साइड मेनू का काला ओवरले -->
     <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+    <!-- 3. Testbook जैसा साइड ड्रॉअर मेनू (Day/Night बटन + 6 थीम रंग + 16 मेनू ऑप्शंस) -->
     <aside class="sidebar" id="sidebar">
         <div class="sb-header">
             <a href="#" class="sb-logo">PYP<span>TEST</span></a>
             <button class="close-btn" onclick="toggleMenu()">✕</button>
         </div>
 
+        <!-- सेक्शन A: Day/Night बटन और 6 डिस्प्ले थीम रंग -->
         <div class="sb-group">DISPLAY & THEME</div>
+        <a href="javascript:void(0)" class="sb-item" onclick="toggleDayNightMode()">
+            <span style="display:flex;align-items:center;gap:11px;" id="themeMenuLabel">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                Night View (Dark Mode)
+            </span>
+        </a>
         <div class="theme-swatches">
             <button class="swatch-btn active" id="sw-blue" style="background:#bae0fd;" onclick="setSiteTheme('blue')" title="Sky Blue"></button>
             <button class="swatch-btn" id="sw-white" style="background:#ffffff;" onclick="setSiteTheme('white')" title="Pure White"></button>
@@ -28,10 +39,12 @@
             <button class="swatch-btn" id="sw-night" style="background:#0f172a;" onclick="setSiteTheme('night')" title="Night Mode"></button>
         </div>
 
-        <div class="sb-group">TESTS & LEARN</div>
+        <!-- सेक्शन B: Testbook के सभी 16 ऑप्शंस (data/site-data.js से ऑटो-लोड होंगे) -->
+        <div class="sb-group">TESTS & LEARN (16 OPTIONS)</div>
         <div id="dynamicSidebarItems"></div>
     </aside>
 
+    <!-- 4. सबसे ऊपर का स्टिकी हेडर (Menu + Logo + Search + E|H Toggle + Install + Login) -->
     <header>
         <div class="left-nav">
             <button class="menu-btn" onclick="toggleMenu()">☰</button>
@@ -41,133 +54,84 @@
             <input type="text" id="searchInput" placeholder="Search Exams, PYQs, Test Series..." onkeyup="searchExam()">
         </div>
         <div class="right-btns">
-            <div class="lang-toggle" id="langToggleBtn" onclick="toggleSiteLanguage()" title="Switch Language">
+            <div class="lang-toggle" id="langToggleBtn" onclick="toggleSiteLanguage()" title="English / Hindi">
                 <div class="lang-knob"></div>
                 <span class="lbl-e">E</span>
                 <span class="lbl-h">H</span>
             </div>
-            <button class="btn-install" id="btnInstall" onclick="alert('Chrome Menu (⋮) > Install App दबाकर इसे सीधे अपने फ़ोन में इंस्टॉल करें!')">📲 Install App</button>
+            <button class="btn-install" id="btnInstall" onclick="alert('Chrome Menu (⋮) > Install App दबाकर फ़ोन में इंस्टॉल करें!')">📲 Install App</button>
             <button class="btn-login" id="btnLogin">Login / Signup</button>
         </div>
     </header>
 
+    <!-- 5. मुख्य वेबसाइट कंटेंट (4 मुख्य सेक्शंस) -->
     <div class="container">
 
+        <!-- सेक्शन 1: Choose Your Exam (9 कैटेगरी और 75+ परीक्षाएं) -->
         <section id="sec-exams">
             <h2 class="ob-title">Choose Your Exam</h2>
             <div class="ob-tabs" id="obTabs"></div>
             <div class="ob-grid" id="examGrid"></div>
         </section>
 
+        <!-- सेक्शन 2: New Test Series for you (BPSC, Daroga, UGC NET, BSSC) -->
         <section class="tb-section" id="sec-testseries">
             <div class="tb-header">
                 <span class="tb-new-badge">NEW</span>
                 <h2>New Test Series for you</h2>
             </div>
-
             <div class="tb-scroll">
                 <a href="#" class="tb-card">
-                    <div class="tb-card-top">
-                        <div class="tb-icon">BPSC</div>
-                        <div class="tb-title">71st BPSC Prelims Mock Test Series 2026-27</div>
-                    </div>
-                    <div>
-                        <div class="tb-meta-row">
-                            <span class="tb-tag-new">NEW</span>
-                            <span class="tb-total">325 Total Tests</span>
-                            <span class="tb-free">5 Free</span>
-                        </div>
-                        <div class="tb-lang">🌐 English, Hindi</div>
-                    </div>
+                    <div class="tb-card-top"><div class="tb-icon">BPSC</div><div class="tb-title">71st BPSC Prelims Mock Test Series 2026-27</div></div>
+                    <div><div class="tb-meta-row"><span class="tb-tag-new">NEW</span><span class="tb-total">325 Total Tests</span><span class="tb-free">5 Free</span></div><div class="tb-lang">🌐 English, Hindi</div></div>
                 </a>
-
                 <a href="#" class="tb-card">
-                    <div class="tb-card-top">
-                        <div class="tb-icon" style="color:#b91c1c;">BPSSC</div>
-                        <div class="tb-title">Bihar Police Daroga (SI) Mock Test Series 2026-27</div>
-                    </div>
-                    <div>
-                        <div class="tb-meta-row">
-                            <span class="tb-tag-new">NEW</span>
-                            <span class="tb-total">354 Total Tests</span>
-                            <span class="tb-free">4 Free</span>
-                        </div>
-                        <div class="tb-lang">🌐 English, Hindi</div>
-                    </div>
+                    <div class="tb-card-top"><div class="tb-icon" style="color:#b91c1c;">BPSSC</div><div class="tb-title">Bihar Police Daroga (SI) Mock Test Series 2026-27</div></div>
+                    <div><div class="tb-meta-row"><span class="tb-tag-new">NEW</span><span class="tb-total">354 Total Tests</span><span class="tb-free">4 Free</span></div><div class="tb-lang">🌐 English, Hindi</div></div>
                 </a>
-
                 <a href="#" class="tb-card">
-                    <div class="tb-card-top">
-                        <div class="tb-icon" style="color:#be185d;">UGC</div>
-                        <div class="tb-title">UGC NET (Paper I & II) June 2027 Mock Test</div>
-                    </div>
-                    <div>
-                        <div class="tb-meta-row">
-                            <span class="tb-tag-new">NEW</span>
-                            <span class="tb-total">2085 Total Tests</span>
-                            <span class="tb-free">21 Free</span>
-                        </div>
-                        <div class="tb-lang">🌐 English, Hindi</div>
-                    </div>
+                    <div class="tb-card-top"><div class="tb-icon" style="color:#be185d;">UGC</div><div class="tb-title">UGC NET (Paper I & II) June 2027 Mock Test</div></div>
+                    <div><div class="tb-meta-row"><span class="tb-tag-new">NEW</span><span class="tb-total">2085 Total Tests</span><span class="tb-free">21 Free</span></div><div class="tb-lang">🌐 English, Hindi</div></div>
                 </a>
-
                 <a href="#" class="tb-card">
-                    <div class="tb-card-top">
-                        <div class="tb-icon" style="color:#15803d;">BSSC</div>
-                        <div class="tb-title">BSSC Inter Level & CGL Prelims Mock Test Series</div>
-                    </div>
-                    <div>
-                        <div class="tb-meta-row">
-                            <span class="tb-tag-new">NEW</span>
-                            <span class="tb-total">226 Total Tests</span>
-                            <span class="tb-free">3 Free</span>
-                        </div>
-                        <div class="tb-lang">🌐 English, Hindi</div>
-                    </div>
+                    <div class="tb-card-top"><div class="tb-icon" style="color:#15803d;">BSSC</div><div class="tb-title">BSSC Inter Level & CGL Prelims Mock Test Series</div></div>
+                    <div><div class="tb-meta-row"><span class="tb-tag-new">NEW</span><span class="tb-total">226 Total Tests</span><span class="tb-free">3 Free</span></div><div class="tb-lang">🌐 English, Hindi</div></div>
                 </a>
             </div>
         </section>
 
+        <!-- सेक्शन 3: Our Vision & Founder's Note (दो-पन्नों वाला स्लाइडर, बिना नकली सिग्नेचर के) -->
         <section class="vision-sec" id="sec-vision">
             <span class="vision-pill">Our Vision</span>
             <h2 class="vision-heading">Ensuring Every Learner Gets a <span>Fair Chance At Livelihood.</span></h2>
-
             <div class="note-wrapper">
                 <button class="nav-arrow light prev-arrow" onclick="changeSlide(-1)">‹</button>
                 <div class="note-back-card"></div>
-
                 <div class="note-card">
                     <div class="note-label" id="noteTitle">Founder's Note • Page 1</div>
                     <div class="note-text" id="noteBody"></div>
-                    <div class="note-footer" style="justify-content: flex-end;">
-                        <div class="founder-info" style="align-items: flex-start;">
+                    <div class="note-footer" style="justify-content:flex-end;">
+                        <div class="founder-info">
                             <div class="founder-avatar" id="founderImgBox">KR</div>
                             <div>
                                 <div class="founder-name" id="founderNameDisplay">Kumar Rustam</div>
-                                <div class="founder-role" id="founderRoleDisplay">Founder & CEO, PYP<span style="color:var(--accent); font-weight:800;">TEST</span></div>
-                                <div class="founder-real-sign" style="margin-top: 6px;">
-                                    <svg width="145" height="44" viewBox="0 0 220 68" fill="none" stroke="#0f172a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M18 10 L15 28 M29 11 L17 20 L27 28 M34 19 C34 25, 40 26, 42 19 L42 26 M47 26 L47 19 C50 18, 53 19, 53 26 M53 20 C56 18, 59 19, 59 26 M70 20 C65 18, 63 25, 68 26 C70 25, 71 21, 71 26 M76 26 L76 19 C78 18, 82 18, 84 20"/>
-                                        <path d="M92 34 L90 54 M91 34 C101 33, 102 42, 91 44 L102 54 M107 45 C107 52, 113 53, 116 45 L116 53 M128 45 C122 44, 121 48, 126 50 C130 51, 128 55, 121 54 M136 37 L135 53 M131 43 L143 43 M153 46 C147 45, 145 52, 151 53 C153 52, 154 47, 154 53 M159 53 L159 46 C162 45, 165 46, 165 53 M165 47 C168 45, 171 46, 171 53"/>
-                                        <circle cx="179" cy="52" r="1.5" fill="#0f172a"/>
-                                    </svg>
-                                </div>
+                                <div class="founder-role" id="founderRoleDisplay">Founder & CEO, PYP<span style="color:var(--accent);font-weight:800;">TEST</span></div>
                             </div>
                         </div>
                     </div>
                 </div>
-
                 <button class="nav-arrow next-arrow" onclick="changeSlide(1)">›</button>
             </div>
             <div class="page-indicator" id="pageCount">Page 1 of 2</div>
         </section>
 
+        <!-- सेक्शन 4: Frequently Asked Questions (दोनों सवाल हिंदी व इंग्लिश में) -->
         <section class="faq-sec" id="sec-faq">
             <h2>Frequently Asked <span>Questions</span></h2>
             <div class="faq-list">
                 <div class="faq-item">
-                    <div class="faq-q" onclick="toggleFaq(this)"><span id="faqQ1">Are all Previous Year Papers free on PYP<span style="color:var(--accent); font-weight:800;">TEST</span>?</span><span>⌄</span></div>
-                    <div class="faq-a" id="faqA1">Yes, Previous Year Papers and daily quizzes for BPSC, Bihar Daroga, BSSC, SSC, Banking, and Railway are completely free in both Hindi and English on PYP<span style="color:var(--accent); font-weight:800;">TEST</span>.</div>
+                    <div class="faq-q" onclick="toggleFaq(this)"><span id="faqQ1">Are all Previous Year Papers free on PYP<span style="color:var(--accent);font-weight:800;">TEST</span>?</span><span>⌄</span></div>
+                    <div class="faq-a" id="faqA1">Yes, Previous Year Papers and daily quizzes for BPSC, Bihar Daroga, BSSC, SSC, Banking, and Railway are completely free in both Hindi and English on PYP<span style="color:var(--accent);font-weight:800;">TEST</span>.</div>
                 </div>
                 <div class="faq-item">
                     <div class="faq-q" onclick="toggleFaq(this)"><span id="faqQ2">Can I install this as an app on my mobile without Play Store?</span><span>⌄</span></div>
@@ -175,13 +139,14 @@
                 </div>
             </div>
         </section>
-
     </div>
+
+    <!-- 6. सबसे नीचे का 4-कॉलम मेगा फ़ुटर और बड़ा PYPTEST वॉटरमार्क -->
     <footer>
         <div class="footer-grid">
             <div class="f-col">
-                <a href="#" class="logo" style="display:inline-block; margin-bottom:10px;">PYP<span>TEST</span></a>
-                <p style="color:var(--text-sub); line-height:1.5;">India's Clean & Fast Bilingual Previous Year Papers and Mock Test Platform.</p>
+                <a href="#" class="logo" style="display:inline-block;margin-bottom:10px;">PYP<span>TEST</span></a>
+                <p style="color:var(--text-sub);line-height:1.5;">India's Clean & Fast Bilingual Previous Year Papers and Mock Test Platform.</p>
             </div>
             <div class="f-col">
                 <h4>Bihar & State Exams</h4>
@@ -208,13 +173,14 @@
 
         <div class="footer-bottom">
             <div>Responsible Disclosure Program • Terms & Conditions • Privacy Policy</div>
-            <div>© 2027 PYP<span style="color:var(--accent); font-weight:800;">TEST</span>.COM. All rights reserved.</div>
+            <div>© 2027 PYP<span style="color:var(--accent);font-weight:800;">TEST</span>.COM. All rights reserved.</div>
         </div>
 
         <div class="giant-watermark">PYP<span style="color:var(--accent);">TEST</span></div>
     </footer>
 
-    <script src="data/site-data.js?v=7"></script>
-    <script src="js/app.js?v=7"></script>
+    <!-- 7. डेटा और लॉजिक फ़ाइलें (इनसे 16 मेनू, 75+ परीक्षाएं, 6 थीम और E|H टॉगल चलेंगे) -->
+    <script src="data/site-data.js?v=30"></script>
+    <script src="js/app.js?v=30"></script>
 </body>
 </html>

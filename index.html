@@ -12,21 +12,26 @@
     <style>
         .brand-pyp { color: #000000 !important; font-weight: 800 !important; }
         .brand-test { color: #2563eb !important; font-weight: 800 !important; }
+        .wm-pyp { color: rgba(0, 0, 0, 0.08) !important; font-weight: 900 !important; }
+        .wm-test { color: rgba(37, 99, 235, 0.09) !important; font-weight: 900 !important; }
+        .giant-watermark { opacity: 1 !important; color: transparent !important; }
         #founderSignDisplay { display: none !important; }
         .menu-btn, .nav-arrow, .faq-q, .lang-toggle {
             cursor: pointer !important;
             touch-action: manipulation;
+            user-select: none;
         }
-        .nav-arrow { z-index: 25 !important; }
+        .nav-arrow { z-index: 30 !important; }
+        .faq-item.open .faq-a { display: block !important; }
     </style>
 </head>
 <body>
 
-    <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+    <div class="overlay" id="overlay" onclick="safeToggleMenu()"></div>
     <aside class="sidebar" id="sidebar">
         <div class="sb-header">
             <a href="#" class="sb-logo">PYP<span>TEST</span></a>
-            <button class="close-btn" onclick="toggleMenu()">X</button>
+            <button class="close-btn" onclick="safeToggleMenu()">X</button>
         </div>
         <div class="sb-group" data-en="TESTS & LEARN" data-hi="टेस्ट और पढ़ाई">TESTS & LEARN</div>
         <div id="dynamicSidebarItems"></div>
@@ -34,14 +39,14 @@
 
     <header>
         <div class="left-nav">
-            <button class="menu-btn" onclick="toggleMenu()">☰</button>
+            <button class="menu-btn" onclick="safeToggleMenu()">☰</button>
             <a href="#" class="logo">PYP<span>TEST</span></a>
         </div>
         <div class="search-bar" id="searchBarBox">
             <input type="text" id="searchInput" placeholder="Search Exams, PYQs, Test Series..." data-en-ph="Search Exams, PYQs, Test Series..." data-hi-ph="परीक्षा, पुराने पेपर, टेस्ट सीरीज़ खोजें...">
         </div>
         <div class="right-btns">
-            <div class="lang-toggle" id="langToggleBtn" onclick="toggleSiteLanguage()">
+            <div class="lang-toggle" id="langToggleBtn" onclick="safeToggleLanguage()">
                 <div class="lang-knob"></div>
                 <span class="lbl-e">E</span>
                 <span class="lbl-h">H</span>
@@ -133,12 +138,15 @@
             <h2 class="vision-heading" data-en="Ensuring Every Learner Gets a <span>Fair Chance At Livelihood.</span>" data-hi="हर विद्यार्थी को <span>आजीविका का समान अवसर</span> सुनिश्चित करना।">Ensuring Every Learner Gets a <span>Fair Chance At Livelihood.</span></h2>
 
             <div class="note-wrapper">
-                <button class="nav-arrow light prev-arrow" onclick="changeSlide(-1)">‹</button>
+                <button type="button" class="nav-arrow light prev-arrow" onclick="safeChangeSlide(-1)">‹</button>
                 <div class="note-back-card"></div>
 
                 <div class="note-card">
                     <div class="note-label" id="noteTitle">Founder's Note • Page 1</div>
-                    <div class="note-text" id="noteBody"></div>
+                    <div class="note-text" id="noteBody">
+                        <p style="margin-bottom:12px;">गाँव और छोटे शहरों में सपने हमेशा संसाधनों से बड़े होते हैं। न सही मार्गदर्शन, न महंगी कोचिंग—बस एक ही विश्वास कि अगर सही दिशा और असली प्रश्न पत्र मिल जाएं, तो हर विद्यार्थी सफलता पा सकता है।</p>
+                        <p><b class="brand-pyp">PYP</b><b class="brand-test">TEST</b> की शुरुआत इसी उद्देश्य से हुई है कि भारत के हर छात्र को बिना किसी आर्थिक बाधा के सर्वोत्तम Previous Year Papers और Mock Tests मिल सकें।</p>
+                    </div>
                     <div class="note-footer">
                         <div class="signature" id="founderSignDisplay"></div>
                         <div class="founder-info">
@@ -151,7 +159,7 @@
                     </div>
                 </div>
 
-                <button class="nav-arrow next-arrow" onclick="changeSlide(1)">›</button>
+                <button type="button" class="nav-arrow next-arrow" onclick="safeChangeSlide(1)">›</button>
             </div>
             <div class="page-indicator" id="pageCount">Page 1 of 2</div>
         </section>
@@ -160,17 +168,17 @@
             <h2 data-en="Frequently Asked <span>Questions</span>" data-hi="अक्सर पूछे जाने वाले <span>सवाल</span>">Frequently Asked <span>Questions</span></h2>
             <div class="faq-list">
                 <div class="faq-item">
-                    <div class="faq-q" onclick="toggleFaq(this)">
+                    <div class="faq-q" onclick="safeToggleFaq(this)">
                         <span data-en="Are all Previous Year Papers on <b class='brand-pyp'>PYP</b><b class='brand-test'>TEST</b>.COM free?" data-hi="क्या <b class='brand-pyp'>PYP</b><b class='brand-test'>TEST</b>.COM पर सभी Previous Year Papers फ्री हैं?">क्या <b class="brand-pyp">PYP</b><b class="brand-test">TEST</b>.COM पर सभी Previous Year Papers फ्री हैं?</span>
-                        <span>+</span>
+                        <span class="faq-icon">⌄</span>
                     </div>
                     <div class="faq-a" data-en="Yes, on our website <b class='brand-pyp'>PYP</b><b class='brand-test'>TEST</b>, Previous Year Papers and Daily Quizzes for BPSC, Bihar Daroga, BSSC, SSC, Banking, and Railway are completely free in both Hindi and English." data-hi="हाँ, हमारी वेबसाइट <b class='brand-pyp'>PYP</b><b class='brand-test'>TEST</b> पर BPSC, Bihar Daroga, BSSC, SSC, Banking और Railway के Previous Year Papers व डेली क्विज़ हिंदी और अंग्रेजी दोनों भाषाओं में बिल्कुल फ्री उपलब्ध हैं।">हाँ, हमारी वेबसाइट <b class="brand-pyp">PYP</b><b class="brand-test">TEST</b> पर BPSC, Bihar Daroga, BSSC, SSC, Banking और Railway के Previous Year Papers व डेली क्विज़ हिंदी और अंग्रेजी दोनों भाषाओं में बिल्कुल फ्री उपलब्ध हैं।</div>
                 </div>
 
                 <div class="faq-item">
-                    <div class="faq-q" onclick="toggleFaq(this)">
+                    <div class="faq-q" onclick="safeToggleFaq(this)">
                         <span data-en="Can I install <b class='brand-pyp'>PYP</b><b class='brand-test'>TEST</b> on my mobile like an app without Play Store?" data-hi="क्या मैं इसे बिना Play Store के अपने मोबाइल में ऐप की तरह इंस्टॉल कर सकता हूँ?">क्या मैं इसे बिना Play Store के अपने मोबाइल में ऐप की तरह इंस्टॉल कर सकता हूँ?</span>
-                        <span>+</span>
+                        <span class="faq-icon">⌄</span>
                     </div>
                     <div class="faq-a" data-en="Yes, you can install <b class='brand-pyp'>PYP</b><b class='brand-test'>TEST</b> directly as a Web App using the 'Install App' button above or from Chrome browser menu." data-hi="जी हाँ, आप ऊपर दिए गए 'Install App' बटन या Chrome ब्राउज़र मेनू से <b class='brand-pyp'>PYP</b><b class='brand-test'>TEST</b> को सीधे ऐप की तरह इंस्टॉल कर सकते हैं।">जी हाँ, आप ऊपर दिए गए "Install App" बटन या Chrome ब्राउज़र मेनू से <b class="brand-pyp">PYP</b><b class="brand-test">TEST</b> को सीधे ऐप की तरह इंस्टॉल कर सकते हैं।</div>
                 </div>
@@ -216,36 +224,92 @@
             <div>© 2026 <b class="brand-pyp">PYP</b><b class="brand-test">TEST</b>.COM. <span data-en="All rights reserved." data-hi="सर्वाधिकार सुरक्षित।">All rights reserved.</span></div>
         </div>
 
-        <div class="giant-watermark">PYPTEST</div>
+        <div class="giant-watermark"><span class="wm-pyp">PYP</span><span class="wm-test">TEST</span></div>
     </footer>
 
     <script src="data/site-data.js"></script>
     <script src="js/app.js"></script>
     <script>
-        function formatBrandColors() {
-            ['founderRoleDisplay', 'noteBody'].forEach(function(id) {
-                var el = document.getElementById(id);
-                if (el && !el.innerHTML.includes('brand-pyp')) {
-                    el.innerHTML = el.innerHTML.replace(/PYPTEST/g, '<b class="brand-pyp">PYP</b><b class="brand-test">TEST</b>');
-                }
-            });
+        var founderSlidesData = [
+            {
+                titleEn: "Founder's Note • Page 1",
+                titleHi: "संस्थापक का संदेश • पृष्ठ 1",
+                bodyHi: '<p style="margin-bottom:12px;">गाँव और छोटे शहरों में सपने हमेशा संसाधनों से बड़े होते हैं। न सही मार्गदर्शन, न महंगी कोचिंग—बस एक ही विश्वास कि अगर सही दिशा और असली प्रश्न पत्र मिल जाएं, तो हर विद्यार्थी सफलता पा सकता है।</p><p><b class="brand-pyp">PYP</b><b class="brand-test">TEST</b> की शुरुआत इसी उद्देश्य से हुई है कि भारत के हर छात्र को बिना किसी आर्थिक बाधा के सर्वोत्तम Previous Year Papers और Mock Tests मिल सकें।</p>',
+                bodyEn: '<p style="margin-bottom:12px;">In villages and small towns, dreams are always bigger than resources. No proper guidance, no expensive coaching—just one belief that if given the right direction and authentic question papers, every student can succeed.</p><p><b class="brand-pyp">PYP</b><b class="brand-test">TEST</b> was started with this very mission so that every student in India gets the best Previous Year Papers and Mock Tests without any financial barrier.</p>'
+            },
+            {
+                titleEn: "Our Mission • Page 2",
+                titleHi: "हमारा मिशन • पृष्ठ 2",
+                bodyHi: '<p style="margin-bottom:12px;">सिर्फ़ एक वेबसाइट बनाने से बढ़कर, हम उन लाखों अभ्यर्थियों के लिए एक स्पष्ट रास्ता बना रहे हैं जो दिन-रात मेहनत करते हैं लेकिन यह नहीं समझ पाते कि परीक्षा का असली पैटर्न क्या है।</p><p>हर प्रश्न पत्र की सटीक हिंदी और अंग्रेजी व्याख्या के साथ, <b class="brand-pyp">PYP</b><b class="brand-test">TEST</b> हर उस छात्र के साथ खड़ा है जो कहता है—\'मैं तैयार हूँ, बस सही रास्ता दिखा दो।\'</p>',
+                bodyEn: '<p style="margin-bottom:12px;">More than just building a website, we are creating a clear path for millions of aspirants who work hard day and night but struggle to understand the real exam pattern.</p><p>With accurate Hindi and English explanations for every question paper, <b class="brand-pyp">PYP</b><b class="brand-test">TEST</b> stands with every student who says—"I am ready, just show me the right path."</p>'
+            }
+        ];
+
+        var currentSlideIdx = 0;
+        var activeSiteLang = 'hi';
+
+        function renderFounderSlide() {
+            var slide = founderSlidesData[currentSlideIdx];
+            var titleEl = document.getElementById('noteTitle');
+            var bodyEl = document.getElementById('noteBody');
+            var countEl = document.getElementById('pageCount');
+
+            if (titleEl) {
+                titleEl.textContent = (activeSiteLang === 'hi') ? slide.titleHi : slide.titleEn;
+            }
+            if (bodyEl) {
+                bodyEl.innerHTML = (activeSiteLang === 'hi') ? slide.bodyHi : slide.bodyEn;
+            }
+            if (countEl) {
+                countEl.textContent = (activeSiteLang === 'hi')
+                    ? ('पृष्ठ ' + (currentSlideIdx + 1) + ' / ' + founderSlidesData.length)
+                    : ('Page ' + (currentSlideIdx + 1) + ' of ' + founderSlidesData.length);
+            }
         }
 
-        window.addEventListener('load', formatBrandColors);
-        ['founderRoleDisplay', 'noteBody'].forEach(function(id) {
-            var el = document.getElementById(id);
-            if (el) {
-                new MutationObserver(formatBrandColors).observe(el, { childList: true, subtree: true });
+        function safeChangeSlide(dir) {
+            currentSlideIdx = (currentSlideIdx + dir + founderSlidesData.length) % founderSlidesData.length;
+            renderFounderSlide();
+        }
+
+        function safeToggleFaq(qEl) {
+            var item = qEl.parentElement;
+            var ans = item.querySelector('.faq-a');
+            var icon = qEl.querySelector('.faq-icon');
+            var isOpen = item.classList.contains('open') || item.classList.contains('active');
+
+            if (isOpen) {
+                item.classList.remove('open', 'active');
+                if (ans) ans.style.display = 'none';
+                if (icon) icon.textContent = '⌄';
+            } else {
+                item.classList.add('open', 'active');
+                if (ans) ans.style.display = 'block';
+                if (icon) icon.textContent = '⌃';
             }
-        });
+        }
+
+        function safeToggleMenu() {
+            if (typeof toggleMenu === 'function') {
+                toggleMenu();
+            } else {
+                var sb = document.getElementById('sidebar');
+                var ov = document.getElementById('overlay');
+                if (sb) sb.classList.toggle('active');
+                if (ov) ov.classList.toggle('active');
+            }
+        }
 
         var baseToggleLang = window.toggleSiteLanguage;
-        var activeSiteLang = 'en';
-        window.toggleSiteLanguage = function() {
+        function safeToggleLanguage() {
             if (typeof baseToggleLang === 'function') {
-                baseToggleLang();
+                try { baseToggleLang(); } catch (e) {}
             }
             activeSiteLang = (activeSiteLang === 'en') ? 'hi' : 'en';
+            var toggleBtn = document.getElementById('langToggleBtn');
+            if (toggleBtn) {
+                toggleBtn.classList.toggle('hi-active', activeSiteLang === 'hi');
+            }
             document.querySelectorAll('[data-en]').forEach(function(el) {
                 el.innerHTML = el.getAttribute('data-' + activeSiteLang);
             });
@@ -253,8 +317,13 @@
             if (sInput) {
                 sInput.placeholder = sInput.getAttribute('data-' + activeSiteLang + '-ph');
             }
-            formatBrandColors();
-        };
+            renderFounderSlide();
+        }
+
+        window.addEventListener('DOMContentLoaded', function() {
+            renderFounderSlide();
+        });
+        renderFounderSlide();
     </script>
 </body>
 </html>

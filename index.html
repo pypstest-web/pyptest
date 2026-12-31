@@ -22,16 +22,62 @@
             user-select: none;
         }
         .nav-arrow { z-index: 30 !important; }
-        .faq-item.open .faq-a { display: block !important; }
+        .faq-item.open .faq-a { display: block !important; }     
+    header {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        height: auto !important;
+        padding: 10px 12px !important;
+        gap: 8px !important;
+    }
+    .left-nav {
+        order: 1 !important;
+        display: flex !important;
+        align-items: center !important;
+        gap: 8px !important;
+    }
+    .logo {
+        font-size: 20px !important;
+    }
+    .right-btns {
+        order: 2 !important;
+        display: flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+        margin-left: auto !important;
+    }
+    .search-bar {
+        order: 3 !important;
+        flex: 0 0 100% !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 2px 0 0 0 !important;
+        display: block !important;
+    }
+    .search-bar input {
+        width: 100% !important;
+        height: 38px !important;
+        font-size: 13px !important;
+        border-radius: 8px !important;
+    }
+    .btn-install {
+        display: none !important;
+    }
+    .btn-login {
+        padding: 6px 10px !important;
+        font-size: 12px !important;
+    }
     </style>
 </head>
 <body>
 
-    <div class="overlay" id="overlay" onclick="safeToggleMenu()"></div>
+    <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
     <aside class="sidebar" id="sidebar">
         <div class="sb-header">
             <a href="#" class="sb-logo">PYP<span>TEST</span></a>
-            <button class="close-btn" onclick="safeToggleMenu()">X</button>
+            <button class="close-btn" onclick="toggleMenu()">X</button>
         </div>
         <div class="sb-group" data-en="TESTS & LEARN" data-hi="टेस्ट और पढ़ाई">TESTS & LEARN</div>
         <div id="dynamicSidebarItems"></div>
@@ -39,14 +85,14 @@
 
     <header>
         <div class="left-nav">
-            <button class="menu-btn" onclick="safeToggleMenu()">☰</button>
+            <button class="menu-btn" onclick="toggleMenu()">☰</button>
             <a href="#" class="logo">PYP<span>TEST</span></a>
         </div>
         <div class="search-bar" id="searchBarBox">
             <input type="text" id="searchInput" placeholder="Search Exams, PYQs, Test Series..." data-en-ph="Search Exams, PYQs, Test Series..." data-hi-ph="परीक्षा, पुराने पेपर, टेस्ट सीरीज़ खोजें...">
         </div>
         <div class="right-btns">
-            <div class="lang-toggle" id="langToggleBtn" onclick="safeToggleLanguage()">
+            <div class="lang-toggle" id="langToggleBtn" onclick="toggleSiteLanguage()">
                 <div class="lang-knob"></div>
                 <span class="lbl-e">E</span>
                 <span class="lbl-h">H</span>

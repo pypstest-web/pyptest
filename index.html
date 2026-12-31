@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PYPTEST.COM - Previous Year Papers, Mock Tests & Live Quizzes</title>
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/sections.css">
+</head>
+<body>
+
+    <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+    <aside class="sidebar" id="sidebar">
+        <div class="sb-header">
+            <a href="#" class="sb-logo">PYP<span>TEST</span></a>
+            <button class="close-btn" onclick="toggleMenu()">✕</button>
+        </div>
+        <div class="sb-group">TESTS & LEARN</div>
+        <div id="dynamicSidebarItems"></div>
+    </aside>
+
+    <header>
+        <div class="left-nav">
+            <button class="menu-btn" onclick="toggleMenu()">☰</button>
+            <a href="#" class="logo">PYP<span>TEST</span></a>
+        </div>
+        <div class="search-bar" id="searchBarBox">
+            <input type="text" id="searchInput" placeholder="Search Exams, PYQs, Test Series..." onkeyup="searchExam()">
+        </div>
+        <div class="right-btns">
+            <button class="btn-install" id="btnInstall" onclick="alert('Chrome Menu (⋮) > Install App दबाकर इसे सीधे अपने फ़ोन में इंस्टॉल करें!')">📲 Install App</button>
+            <button class="btn-login" id="btnLogin">Login / Signup</button>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <section id="sec-exams">
+            <h2 class="ob-title">Choose Your Exam</h2>
+            <div class="ob-tabs" id="obTabs"></div>
+            <div class="ob-grid" id="examGrid"></div>
+        </section>
+
+        <section class="tb-section" id="sec-testseries">
+            <div class="tb-header">
+                <span class="tb-new-badge">NEW</span>
+                <h2>New Test Series for you</h2>
+            </div>
+
+            <div class="tb-scroll">
+                <a href="#" class="tb-card">
+                    <div class="tb-card-top">
+                        <div class="tb-icon">BPSC</div>
+                        <div class="tb-title">71st BPSC Prelims Mock Test Series 2026-27</div>
+                    </div>
+                    <div>
+                        <div class="tb-meta-row">
+                            <span class="tb-tag-new">NEW</span>
+                            <span class="tb-total">325 Total Tests</span>
+                            <span class="tb-free">5 Free</span>
+                        </div>
+                        <div class="tb-lang">🌐 English, Hindi</div>
+                    </div>
+                </a>
+
+                <a href="#" class="tb-card">
+                    <div class="tb-card-top">
+                        <div class="tb-icon" style="color:#b91c1c;">BPSSC</div>
+                        <div class="tb-title">Bihar Police Daroga (SI) Mock Test Series 2026-27</div>
+                    </div>
+                    <div>
+                        <div class="tb-meta-row">
+                            <span class="tb-tag-new">NEW</span>
+                            <span class="tb-total">354 Total Tests</span>
+                            <span class="tb-free">4 Free</span>
+                        </div>
+                        <div class="tb-lang">🌐 English, Hindi</div>
+                    </div>
+                </a>
+
+                <a href="#" class="tb-card">
+                    <div class="tb-card-top">
+                        <div class="tb-icon" style="color:#be185d;">UGC</div>
+                        <div class="tb-title">UGC NET (Paper I & II) June 2027 Mock Test</div>
+                    </div>
+                    <div>
+                        <div class="tb-meta-row">
+                            <span class="tb-tag-new">NEW</span>
+                            <span class="tb-total">2085 Total Tests</span>
+                            <span class="tb-free">21 Free</span>
+                        </div>
+                        <div class="tb-lang">🌐 English, Hindi</div>
+                    </div>
+                </a>
+
+                <a href="#" class="tb-card">
+                    <div class="tb-card-top">
+                        <div class="tb-icon" style="color:#15803d;">BSSC</div>
+                        <div class="tb-title">BSSC Inter Level & CGL Prelims Mock Test Series</div>
+                    </div>
+                    <div>
+                        <div class="tb-meta-row">
+                            <span class="tb-tag-new">NEW</span>
+                            <span class="tb-total">226 Total Tests</span>
+                            <span class="tb-free">3 Free</span>
+                        </div>
+                        <div class="tb-lang">🌐 English, Hindi</div>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <section class="vision-sec" id="sec-vision">
+            <span class="vision-pill">Our Vision</span>
+            <h2 class="vision-heading">Ensuring Every Learner Gets a <span>Fair Chance At Livelihood.</span></h2>
+
+            <div class="note-wrapper">
+                <button class="nav-arrow light prev-arrow" onclick="changeSlide(-1)">‹</button>
+                <div class="note-back-card"></div>
+
+                <div class="note-card">
+                    <div class="note-label" id="noteTitle">Founder's Note • Page 1</div>
+                    <div class="note-text" id="noteBody"></div>
+                    <div class="note-footer">
+                        <div class="signature" id="founderSignDisplay">Kumar Rustam</div>
+                        <div class="founder-info">
+                            <div class="founder-avatar" id="founderImgBox">KR</div>
+                            <div>
+                                <div class="founder-name" id="founderNameDisplay">Kumar Rustam</div>
+                                <div class="founder-role" id="founderRoleDisplay">Founder & CEO, PYPTEST</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="nav-arrow next-arrow" onclick="changeSlide(1)">›</button>
+            </div>
+            <div class="page-indicator" id="pageCount">Page 1 of 2</div>
+        </section>
+
+        <section class="faq-sec" id="sec-faq">
+            <h2>Frequently Asked <span>Questions</span></h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-q" onclick="toggleFaq(this)"><span>क्या PYPTEST.COM पर सभी Previous Year Papers फ्री हैं?</span><span>⌄</span></div>
+                    <div class="faq-a">हाँ, हमारी वेबसाइट पर BPSC, Bihar Daroga, BSSC, SSC, Banking और Railway के Previous Year Papers व डेली क्विज़ हिंदी और अंग्रेजी दोनों भाषाओं में बिल्कुल फ्री उपलब्ध हैं।</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q" onclick="toggleFaq(this)"><span>क्या मैं इसे बिना Play Store के अपने मोबाइल में ऐप की तरह इंस्टॉल कर सकता हूँ?</span><span>⌄</span></div>
+                    <div class="faq-a">जी हाँ, आप ऊपर दिए गए "Install App" बटन या Chrome ब्राउज़र के मेनू में जाकर इसे सीधे अपने मोबाइल की होम स्क्रीन पर ऐप की तरह इंस्टॉल कर सकते हैं।</div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="f-col">
+                <a href="#" class="logo" style="display:inline-block; margin-bottom:10px;">PYP<span>TEST</span></a>
+                <p style="color:#475569; line-height:1.5;">India's Clean & Fast Bilingual Previous Year Papers and Mock Test Platform.</p>
+            </div>
+            <div class="f-col">
+                <h4>Bihar & State Exams</h4>
+                <a href="#sec-exams">BPSC PCS Prelims</a>
+                <a href="#sec-exams">Bihar Daroga (SI)</a>
+                <a href="#sec-exams">BSSC Inter Level</a>
+                <a href="#sec-exams">BPSC TRE Teacher</a>
+            </div>
+            <div class="f-col">
+                <h4>Central & Banking Exams</h4>
+                <a href="#sec-exams">SSC CGL & CHSL</a>
+                <a href="#sec-exams">RRB NTPC & Group D</a>
+                <a href="#sec-exams">SBI & IBPS Banking</a>
+                <a href="#sec-exams">CTET & UGC NET</a>
+            </div>
+            <div class="f-col">
+                <h4>Important Links</h4>
+                <a href="#sec-vision">About Founder</a>
+                <a href="#sec-faq">FAQs</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms & Conditions</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div>Responsible Disclosure Program • Terms & Conditions • Privacy Policy</div>
+            <div>© 2026 PYPTEST.COM. All rights reserved.</div>
+        </div>
+
+        <div class="giant-watermark">PYPTEST</div>
+    </footer>
+
+    <script src="data/site-data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

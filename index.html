@@ -3,48 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PYPTEST.COM - Previous Year Papers & Mock Tests</title>
-    <!-- 1. सभी CSS स्टाइल फ़ाइलें (Theme, Sidebar, Sections, Responsive) -->
-    <link rel="stylesheet" href="css/theme.css?v=30">
-    <link rel="stylesheet" href="css/sidebar.css?v=30">
-    <link rel="stylesheet" href="css/sections.css?v=30">
-    <link rel="stylesheet" href="css/responsive.css?v=30">
+    <title>PYPTEST.COM - Previous Year Papers, Mock Tests & Live Quizzes</title>
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/sections.css">
+   <link rel="stylesheet" href="css/responsive.css">
+    
 </head>
 <body>
 
-    <!-- 2. साइड मेनू का काला ओवरले -->
     <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
-
-    <!-- 3. Testbook जैसा साइड ड्रॉअर मेनू (Day/Night बटन + 6 थीम रंग + 16 मेनू ऑप्शंस) -->
     <aside class="sidebar" id="sidebar">
         <div class="sb-header">
             <a href="#" class="sb-logo">PYP<span>TEST</span></a>
             <button class="close-btn" onclick="toggleMenu()">✕</button>
         </div>
-
-        <!-- सेक्शन A: Day/Night बटन और 6 डिस्प्ले थीम रंग -->
-        <div class="sb-group">DISPLAY & THEME</div>
-        <a href="javascript:void(0)" class="sb-item" onclick="toggleDayNightMode()">
-            <span style="display:flex;align-items:center;gap:11px;" id="themeMenuLabel">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-                Night View (Dark Mode)
-            </span>
-        </a>
-        <div class="theme-swatches">
-            <button class="swatch-btn active" id="sw-blue" style="background:#bae0fd;" onclick="setSiteTheme('blue')" title="Sky Blue"></button>
-            <button class="swatch-btn" id="sw-white" style="background:#ffffff;" onclick="setSiteTheme('white')" title="Pure White"></button>
-            <button class="swatch-btn" id="sw-pink" style="background:#fda4af;" onclick="setSiteTheme('pink')" title="Soft Pink"></button>
-            <button class="swatch-btn" id="sw-green" style="background:#86efac;" onclick="setSiteTheme('green')" title="Soft Green"></button>
-            <button class="swatch-btn" id="sw-cream" style="background:#fde047;" onclick="setSiteTheme('cream')" title="Soft Cream"></button>
-            <button class="swatch-btn" id="sw-night" style="background:#0f172a;" onclick="setSiteTheme('night')" title="Night Mode"></button>
-        </div>
-
-        <!-- सेक्शन B: Testbook के सभी 16 ऑप्शंस (data/site-data.js से ऑटो-लोड होंगे) -->
-        <div class="sb-group">TESTS & LEARN (16 OPTIONS)</div>
+        <div class="sb-group">TESTS & LEARN</div>
         <div id="dynamicSidebarItems"></div>
     </aside>
 
-    <!-- 4. सबसे ऊपर का स्टिकी हेडर (Menu + Logo + Search + E|H Toggle + Install + Login) -->
     <header>
         <div class="left-nav">
             <button class="menu-btn" onclick="toggleMenu()">☰</button>
@@ -54,99 +31,142 @@
             <input type="text" id="searchInput" placeholder="Search Exams, PYQs, Test Series..." onkeyup="searchExam()">
         </div>
         <div class="right-btns">
-            <div class="lang-toggle" id="langToggleBtn" onclick="toggleSiteLanguage()" title="English / Hindi">
+                        <div class="lang-toggle" id="langToggleBtn" onclick="toggleSiteLanguage()" title="Switch Language (English / हिंदी)">
                 <div class="lang-knob"></div>
                 <span class="lbl-e">E</span>
                 <span class="lbl-h">H</span>
-            </div>
-            <button class="btn-install" id="btnInstall" onclick="alert('Chrome Menu (⋮) > Install App दबाकर फ़ोन में इंस्टॉल करें!')">📲 Install App</button>
+                        </div>
+            <button class="btn-install" id="btnInstall" onclick="alert('Chrome Menu (⋮) > Install App दबाकर इसे सीधे अपने फ़ोन में इंस्टॉल करें!')">📲 Install App</button>
             <button class="btn-login" id="btnLogin">Login / Signup</button>
         </div>
     </header>
 
-    <!-- 5. मुख्य वेबसाइट कंटेंट (4 मुख्य सेक्शंस) -->
     <div class="container">
 
-        <!-- सेक्शन 1: Choose Your Exam (9 कैटेगरी और 75+ परीक्षाएं) -->
         <section id="sec-exams">
             <h2 class="ob-title">Choose Your Exam</h2>
             <div class="ob-tabs" id="obTabs"></div>
             <div class="ob-grid" id="examGrid"></div>
         </section>
 
-        <!-- सेक्शन 2: New Test Series for you (BPSC, Daroga, UGC NET, BSSC) -->
         <section class="tb-section" id="sec-testseries">
             <div class="tb-header">
                 <span class="tb-new-badge">NEW</span>
                 <h2>New Test Series for you</h2>
             </div>
+
             <div class="tb-scroll">
                 <a href="#" class="tb-card">
-                    <div class="tb-card-top"><div class="tb-icon">BPSC</div><div class="tb-title">71st BPSC Prelims Mock Test Series 2026-27</div></div>
-                    <div><div class="tb-meta-row"><span class="tb-tag-new">NEW</span><span class="tb-total">325 Total Tests</span><span class="tb-free">5 Free</span></div><div class="tb-lang">🌐 English, Hindi</div></div>
+                    <div class="tb-card-top">
+                        <div class="tb-icon">BPSC</div>
+                        <div class="tb-title">71st BPSC Prelims Mock Test Series 2026-27</div>
+                    </div>
+                    <div>
+                        <div class="tb-meta-row">
+                            <span class="tb-tag-new">NEW</span>
+                            <span class="tb-total">325 Total Tests</span>
+                            <span class="tb-free">5 Free</span>
+                        </div>
+                        <div class="tb-lang">🌐 English, Hindi</div>
+                    </div>
                 </a>
+
                 <a href="#" class="tb-card">
-                    <div class="tb-card-top"><div class="tb-icon" style="color:#b91c1c;">BPSSC</div><div class="tb-title">Bihar Police Daroga (SI) Mock Test Series 2026-27</div></div>
-                    <div><div class="tb-meta-row"><span class="tb-tag-new">NEW</span><span class="tb-total">354 Total Tests</span><span class="tb-free">4 Free</span></div><div class="tb-lang">🌐 English, Hindi</div></div>
+                    <div class="tb-card-top">
+                        <div class="tb-icon" style="color:#b91c1c;">BPSSC</div>
+                        <div class="tb-title">Bihar Police Daroga (SI) Mock Test Series 2026-27</div>
+                    </div>
+                    <div>
+                        <div class="tb-meta-row">
+                            <span class="tb-tag-new">NEW</span>
+                            <span class="tb-total">354 Total Tests</span>
+                            <span class="tb-free">4 Free</span>
+                        </div>
+                        <div class="tb-lang">🌐 English, Hindi</div>
+                    </div>
                 </a>
+
                 <a href="#" class="tb-card">
-                    <div class="tb-card-top"><div class="tb-icon" style="color:#be185d;">UGC</div><div class="tb-title">UGC NET (Paper I & II) June 2027 Mock Test</div></div>
-                    <div><div class="tb-meta-row"><span class="tb-tag-new">NEW</span><span class="tb-total">2085 Total Tests</span><span class="tb-free">21 Free</span></div><div class="tb-lang">🌐 English, Hindi</div></div>
+                    <div class="tb-card-top">
+                        <div class="tb-icon" style="color:#be185d;">UGC</div>
+                        <div class="tb-title">UGC NET (Paper I & II) June 2027 Mock Test</div>
+                    </div>
+                    <div>
+                        <div class="tb-meta-row">
+                            <span class="tb-tag-new">NEW</span>
+                            <span class="tb-total">2085 Total Tests</span>
+                            <span class="tb-free">21 Free</span>
+                        </div>
+                        <div class="tb-lang">🌐 English, Hindi</div>
+                    </div>
                 </a>
+
                 <a href="#" class="tb-card">
-                    <div class="tb-card-top"><div class="tb-icon" style="color:#15803d;">BSSC</div><div class="tb-title">BSSC Inter Level & CGL Prelims Mock Test Series</div></div>
-                    <div><div class="tb-meta-row"><span class="tb-tag-new">NEW</span><span class="tb-total">226 Total Tests</span><span class="tb-free">3 Free</span></div><div class="tb-lang">🌐 English, Hindi</div></div>
+                    <div class="tb-card-top">
+                        <div class="tb-icon" style="color:#15803d;">BSSC</div>
+                        <div class="tb-title">BSSC Inter Level & CGL Prelims Mock Test Series</div>
+                    </div>
+                    <div>
+                        <div class="tb-meta-row">
+                            <span class="tb-tag-new">NEW</span>
+                            <span class="tb-total">226 Total Tests</span>
+                            <span class="tb-free">3 Free</span>
+                        </div>
+                        <div class="tb-lang">🌐 English, Hindi</div>
+                    </div>
                 </a>
             </div>
         </section>
 
-        <!-- सेक्शन 3: Our Vision & Founder's Note (दो-पन्नों वाला स्लाइडर, बिना नकली सिग्नेचर के) -->
         <section class="vision-sec" id="sec-vision">
             <span class="vision-pill">Our Vision</span>
             <h2 class="vision-heading">Ensuring Every Learner Gets a <span>Fair Chance At Livelihood.</span></h2>
+
             <div class="note-wrapper">
                 <button class="nav-arrow light prev-arrow" onclick="changeSlide(-1)">‹</button>
                 <div class="note-back-card"></div>
+
                 <div class="note-card">
                     <div class="note-label" id="noteTitle">Founder's Note • Page 1</div>
                     <div class="note-text" id="noteBody"></div>
-                    <div class="note-footer" style="justify-content:flex-end;">
+                    <div class="note-footer">
+                        <div class="signature" id="founderSignDisplay">Kumar Rustam</div>
                         <div class="founder-info">
                             <div class="founder-avatar" id="founderImgBox">KR</div>
                             <div>
                                 <div class="founder-name" id="founderNameDisplay">Kumar Rustam</div>
-                                <div class="founder-role" id="founderRoleDisplay">Founder & CEO, PYP<span style="color:var(--accent);font-weight:800;">TEST</span></div>
+                                <div class="founder-role" id="founderRoleDisplay">Founder & CEO, PYPTEST</div>
                             </div>
                         </div>
                     </div>
                 </div>
+
                 <button class="nav-arrow next-arrow" onclick="changeSlide(1)">›</button>
             </div>
             <div class="page-indicator" id="pageCount">Page 1 of 2</div>
         </section>
 
-        <!-- सेक्शन 4: Frequently Asked Questions (दोनों सवाल हिंदी व इंग्लिश में) -->
         <section class="faq-sec" id="sec-faq">
             <h2>Frequently Asked <span>Questions</span></h2>
             <div class="faq-list">
                 <div class="faq-item">
-                    <div class="faq-q" onclick="toggleFaq(this)"><span id="faqQ1">Are all Previous Year Papers free on PYP<span style="color:var(--accent);font-weight:800;">TEST</span>?</span><span>⌄</span></div>
-                    <div class="faq-a" id="faqA1">Yes, Previous Year Papers and daily quizzes for BPSC, Bihar Daroga, BSSC, SSC, Banking, and Railway are completely free in both Hindi and English on PYP<span style="color:var(--accent);font-weight:800;">TEST</span>.</div>
+                    <div class="faq-q" onclick="toggleFaq(this)"><span>क्या PYPTEST.COM पर सभी Previous Year Papers फ्री हैं?</span><span>⌄</span></div>
+                    <div class="faq-a">हाँ, हमारी वेबसाइट पर BPSC, Bihar Daroga, BSSC, SSC, Banking और Railway के Previous Year Papers व डेली क्विज़ हिंदी और अंग्रेजी दोनों भाषाओं में बिल्कुल फ्री उपलब्ध हैं।</div>
                 </div>
                 <div class="faq-item">
-                    <div class="faq-q" onclick="toggleFaq(this)"><span id="faqQ2">Can I install this as an app on my mobile without Play Store?</span><span>⌄</span></div>
-                    <div class="faq-a" id="faqA2">Yes, simply tap the 'Install App' button above or open Chrome Menu (⋮) > Install App to add it directly to your mobile home screen.</div>
+                    <div class="faq-q" onclick="toggleFaq(this)"><span>क्या मैं इसे बिना Play Store के अपने मोबाइल में ऐप की तरह इंस्टॉल कर सकता हूँ?</span><span>⌄</span></div>
+                    <div class="faq-a">जी हाँ, आप ऊपर दिए गए "Install App" बटन या Chrome ब्राउज़र के मेनू में जाकर इसे सीधे अपने मोबाइल की होम स्क्रीन पर ऐप की तरह इंस्टॉल कर सकते हैं।</div>
                 </div>
             </div>
         </section>
+
     </div>
 
-    <!-- 6. सबसे नीचे का 4-कॉलम मेगा फ़ुटर और बड़ा PYPTEST वॉटरमार्क -->
     <footer>
         <div class="footer-grid">
             <div class="f-col">
-                <a href="#" class="logo" style="display:inline-block;margin-bottom:10px;">PYP<span>TEST</span></a>
-                <p style="color:var(--text-sub);line-height:1.5;">India's Clean & Fast Bilingual Previous Year Papers and Mock Test Platform.</p>
+                <a href="#" class="logo" style="display:inline-block; margin-bottom:10px;">PYP<span>TEST</span></a>
+                <p style="color:#475569; line-height:1.5;">India's Clean & Fast Bilingual Previous Year Papers and Mock Test Platform.</p>
             </div>
             <div class="f-col">
                 <h4>Bihar & State Exams</h4>
@@ -173,104 +193,13 @@
 
         <div class="footer-bottom">
             <div>Responsible Disclosure Program • Terms & Conditions • Privacy Policy</div>
-            <div>© 2027 PYP<span style="color:var(--accent);font-weight:800;">TEST</span>.COM. All rights reserved.</div>
+            <div>© 2026 PYPTEST.COM. All rights reserved.</div>
         </div>
 
-        <div class="giant-watermark">PYP<span style="color:var(--accent);">TEST</span></div>
+        <div class="giant-watermark">PYPTEST</div>
     </footer>
 
-    <!-- 7. डेटा और लॉजिक फ़ाइलें (इनसे 16 मेनू, 75+ परीक्षाएं, 6 थीम और E|H टॉगल चलेंगे) -->
-        <script src="data/site-data.js?v=35"></script>
-    <script src="js/app.js?v=35"></script>
-    <script>
-        /* Direct Backup Script for Founder's Note (Page 1 & 2 in Hindi & English) */
-        const visionSlides = {
-            en: [
-                {
-                    title: "Founder's Note • Page 1",
-                    body: "In villages and small towns, dreams are always bigger than resources. No proper guidance, no expensive coaching—just one belief that if students get the right direction and authentic question papers, anyone can succeed.<br><br><strong>PYP<span style='color:var(--accent);'>TEST</span></strong> was started with this mission so that every student in India gets the best Previous Year Papers and Mock Tests without any financial barrier."
-                },
-                {
-                    title: "Our Mission • Page 2",
-                    body: "More than just building a website, we are creating a clear roadmap for millions of aspirants who work hard day and night but struggle to understand the real exam pattern.<br><br>With accurate Hindi and English explanations for every paper, <strong>PYP<span style='color:var(--accent);'>TEST</span></strong> stands with every learner who says—<em>'I am ready, just show me the right path.'</em>"
-                }
-            ],
-            hi: [
-                {
-                    title: "Founder's Note • पृष्ठ 1",
-                    body: "गाँव और छोटे शहरों में सपने हमेशा संसाधनों से बड़े होते हैं। न सही मार्गदर्शन, न महंगी कोचिंग—बस एक ही विश्वास कि अगर सही दिशा और असली प्रश्न पत्र मिल जाएं, तो हर विद्यार्थी सफलता पा सकता है।<br><br><strong>PYP<span style='color:var(--accent);'>TEST</span></strong> की शुरुआत इसी उद्देश्य से हुई है कि भारत के हर छात्र को बिना किसी आर्थिक बाधा के सर्वोत्तम Previous Year Papers और Mock Tests मिल सकें।"
-                },
-                {
-                    title: "Our Mission • पृष्ठ 2",
-                    body: "सिर्फ़ एक वेबसाइट बनाने से बढ़कर, हम उन लाखों अभ्यर्थियों के लिए एक स्पष्ट रास्ता बना रहे हैं जो दिन-रात मेहनत करते हैं लेकिन यह नहीं समझ पाते कि परीक्षा का असली पैटर्न क्या है।<br><br>हर प्रश्न पत्र की सटीक हिंदी और अंग्रेजी व्याख्या के साथ, <strong>PYP<span style='color:var(--accent);'>TEST</span></strong> हर उस छात्र के साथ खड़ा है जो कहता है—<em>'मैं तैयार हूँ, बस सही रास्ता दिखा दो।'</em>"
-                }
-            ]
-        };
-
-        let vSlideIndex = 0;
-
-        function renderVisionSlide() {
-            const lang = localStorage.getItem('pyptest_lang') || 'en';
-            const list = visionSlides[lang] || visionSlides.en;
-            const titleEl = document.getElementById('noteTitle');
-            const bodyEl = document.getElementById('noteBody');
-            const countEl = document.getElementById('pageCount');
-            if (titleEl) titleEl.innerText = list[vSlideIndex].title;
-            if (bodyEl) bodyEl.innerHTML = list[vSlideIndex].body;
-            if (countEl) countEl.innerText = (lang === 'hi') ? `पृष्ठ ${vSlideIndex + 1} / ${list.length}` : `Page ${vSlideIndex + 1} of ${list.length}`;
-        }
-
-        window.changeSlide = function(dir) {
-            vSlideIndex = (vSlideIndex + dir + 2) % 2;
-            renderVisionSlide();
-        };
-
-        const oldToggleLang = window.toggleSiteLanguage;
-        window.toggleSiteLanguage = function() {
-            if (typeof oldToggleLang === 'function') oldToggleLang();
-            renderVisionSlide();
-        };
-
-        window.addEventListener('DOMContentLoaded', renderVisionSlide);
-        setTimeout(renderVisionSlide, 200);
-        <script>
-        /* Direct Backup Script for FAQ Accordion & Exact Hindi-English Translation */
-        window.toggleFaq = function(el) {
-            const ans = el.nextElementSibling;
-            if (ans) {
-                ans.style.display = (ans.style.display === 'block') ? 'none' : 'block';
-            }
-        };
-
-        function updateFaqLanguage() {
-            const lang = localStorage.getItem('pyptest_lang') || 'en';
-            const q1 = document.getElementById('faqQ1');
-            const a1 = document.getElementById('faqA1');
-            const q2 = document.getElementById('faqQ2');
-            const a2 = document.getElementById('faqA2');
-
-            if (lang === 'hi') {
-                if (q1) q1.innerHTML = 'क्या PYP<span style="color:var(--accent);font-weight:800;">TEST</span> पर सभी पिछले वर्षों के प्रश्न पत्र (Previous Year Papers) निःशुल्क उपलब्ध हैं?';
-                if (a1) a1.innerHTML = 'जी हाँ, PYP<span style="color:var(--accent);font-weight:800;">TEST</span> पर BPSC, बिहार दरोगा (SI), BSSC, SSC, बैंकिंग और रेलवे परीक्षाओं के पिछले वर्षों के प्रश्न पत्र और दैनिक क्विज़ हिंदी व अंग्रेजी दोनों माध्यमों में पूर्णतः निःशुल्क उपलब्ध हैं।';
-                if (q2) q2.innerText = 'क्या मैं इसे बिना Play Store के सीधे अपने मोबाइल में ऐप की तरह इंस्टॉल कर सकता हूँ?';
-                if (a2) a2.innerText = 'जी हाँ, आप ऊपर दिए गए "ऐप इंस्टॉल करें" बटन पर क्लिक करके या Chrome ब्राउज़र के मेनू (⋮) में "Install App" चुनकर इसे सीधे अपने मोबाइल की होम स्क्रीन पर ऐप की तरह इंस्टॉल कर सकते हैं।';
-            } else {
-                if (q1) q1.innerHTML = 'Are all Previous Year Papers completely free on PYP<span style="color:var(--accent);font-weight:800;">TEST</span>?';
-                if (a1) a1.innerHTML = 'Yes, Previous Year Papers and daily practice quizzes for BPSC, Bihar Daroga (SI), BSSC, SSC, Banking, and Railway exams are 100% free in both English and Hindi on PYP<span style="color:var(--accent);font-weight:800;">TEST</span>.';
-                if (q2) q2.innerText = 'Can I install this platform as an app on my mobile without using the Play Store?';
-                if (a2) a2.innerText = 'Yes, simply tap the "Install App" button in the header or open your Chrome browser menu (⋮) and select "Install App" to add it directly to your mobile home screen.';
-            }
-        }
-
-        const prevLangFn = window.toggleSiteLanguage;
-        window.toggleSiteLanguage = function() {
-            if (typeof prevLangFn === 'function') prevLangFn();
-            updateFaqLanguage();
-        };
-
-        window.addEventListener('DOMContentLoaded', updateFaqLanguage);
-        setTimeout(updateFaqLanguage, 250);
-    </script>
+    <script src="data/site-data.js"></script>
+    <script src="js/app.js"></script>
 </body>
 </html>
-

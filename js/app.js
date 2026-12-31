@@ -152,3 +152,50 @@ function toggleFaq(el) {
     const ans = el.nextElementSibling;
     ans.style.display = (ans.style.display === 'block') ? 'none' : 'block';
 }
+/* Bilingual Language Switcher (English <-> Hindi) */
+let currentLang = localStorage.getItem('pyptest_lang') || 'en';
+
+document.addEventListener('DOMContentLoaded', () => {
+    applyLanguage(currentLang);
+});
+
+function toggleSiteLanguage() {
+    currentLang = (currentLang === 'en') ? 'hi' : 'en';
+    localStorage.setItem('pyptest_lang', currentLang);
+    applyLanguage(currentLang);
+}
+
+function applyLanguage(lang) {
+    const btn = document.getElementById('langToggleBtn');
+    const searchInput = document.getElementById('searchInput');
+    const obTitle = document.querySelector('.ob-title');
+    const tbTitle = document.querySelector('.tb-header h2');
+    const visionPill = document.querySelector('.vision-pill');
+    const visionHead = document.querySelector('.vision-heading');
+    const faqHead = document.querySelector('.faq-sec h2');
+    const installBtn = document.getElementById('btnInstall');
+    const loginBtn = document.getElementById('btnLogin');
+
+    if (lang === 'hi') {
+        if (btn) btn.classList.add('hindi-active');
+        if (searchInput) searchInput.placeholder = "परीक्षा, PYQ, मॉक टेस्ट खोजें...";
+        if (obTitle) obTitle.innerText = "अपनी परीक्षा चुनें (Choose Your Exam)";
+        if (tbTitle) tbTitle.innerText = "आपके लिए नई टेस्ट सीरीज़";
+        if (visionPill) visionPill.innerText = "हमारा विज़न";
+        if (visionHead) visionHead.innerHTML = "हर विद्यार्थी को मिले <span>सफलता का समान अवसर।</span>";
+        if (faqHead) faqHead.innerHTML = "अक्सर पूछे जाने वाले <span>सवाल (FAQ)</span>";
+        if (installBtn) installBtn.innerText = "📲 ऐप इंस्टॉल करें";
+        if (loginBtn) loginBtn.innerText = "लॉगिन / साइनअप";
+    } else {
+        if (btn) btn.classList.remove('hindi-active');
+        if (searchInput) searchInput.placeholder = "Search Exams, PYQs, Test Series...";
+        if (obTitle) obTitle.innerText = "Choose Your Exam";
+        if (tbTitle) tbTitle.innerText = "New Test Series for you";
+        if (visionPill) visionPill.innerText = "Our Vision";
+        if (visionHead) visionHead.innerHTML = "Ensuring Every Learner Gets a <span>Fair Chance At Livelihood.</span>";
+        if (faqHead) faqHead.innerHTML = "Frequently Asked <span>Questions</span>";
+        if (installBtn) installBtn.innerText = "📲 Install App";
+        if (loginBtn) loginBtn.innerText = "Login / Signup";
+    }
+}
+

@@ -180,7 +180,60 @@
     </footer>
 
     <!-- 7. डेटा और लॉजिक फ़ाइलें (इनसे 16 मेनू, 75+ परीक्षाएं, 6 थीम और E|H टॉगल चलेंगे) -->
-    <script src="data/site-data.js?v=30"></script>
-    <script src="js/app.js?v=30"></script>
+        <script src="data/site-data.js?v=35"></script>
+    <script src="js/app.js?v=35"></script>
+    <script>
+        /* Direct Backup Script for Founder's Note (Page 1 & 2 in Hindi & English) */
+        const visionSlides = {
+            en: [
+                {
+                    title: "Founder's Note • Page 1",
+                    body: "In villages and small towns, dreams are always bigger than resources. No proper guidance, no expensive coaching—just one belief that if students get the right direction and authentic question papers, anyone can succeed.<br><br><strong>PYP<span style='color:var(--accent);'>TEST</span></strong> was started with this mission so that every student in India gets the best Previous Year Papers and Mock Tests without any financial barrier."
+                },
+                {
+                    title: "Our Mission • Page 2",
+                    body: "More than just building a website, we are creating a clear roadmap for millions of aspirants who work hard day and night but struggle to understand the real exam pattern.<br><br>With accurate Hindi and English explanations for every paper, <strong>PYP<span style='color:var(--accent);'>TEST</span></strong> stands with every learner who says—<em>'I am ready, just show me the right path.'</em>"
+                }
+            ],
+            hi: [
+                {
+                    title: "Founder's Note • पृष्ठ 1",
+                    body: "गाँव और छोटे शहरों में सपने हमेशा संसाधनों से बड़े होते हैं। न सही मार्गदर्शन, न महंगी कोचिंग—बस एक ही विश्वास कि अगर सही दिशा और असली प्रश्न पत्र मिल जाएं, तो हर विद्यार्थी सफलता पा सकता है।<br><br><strong>PYP<span style='color:var(--accent);'>TEST</span></strong> की शुरुआत इसी उद्देश्य से हुई है कि भारत के हर छात्र को बिना किसी आर्थिक बाधा के सर्वोत्तम Previous Year Papers और Mock Tests मिल सकें।"
+                },
+                {
+                    title: "Our Mission • पृष्ठ 2",
+                    body: "सिर्फ़ एक वेबसाइट बनाने से बढ़कर, हम उन लाखों अभ्यर्थियों के लिए एक स्पष्ट रास्ता बना रहे हैं जो दिन-रात मेहनत करते हैं लेकिन यह नहीं समझ पाते कि परीक्षा का असली पैटर्न क्या है।<br><br>हर प्रश्न पत्र की सटीक हिंदी और अंग्रेजी व्याख्या के साथ, <strong>PYP<span style='color:var(--accent);'>TEST</span></strong> हर उस छात्र के साथ खड़ा है जो कहता है—<em>'मैं तैयार हूँ, बस सही रास्ता दिखा दो।'</em>"
+                }
+            ]
+        };
+
+        let vSlideIndex = 0;
+
+        function renderVisionSlide() {
+            const lang = localStorage.getItem('pyptest_lang') || 'en';
+            const list = visionSlides[lang] || visionSlides.en;
+            const titleEl = document.getElementById('noteTitle');
+            const bodyEl = document.getElementById('noteBody');
+            const countEl = document.getElementById('pageCount');
+            if (titleEl) titleEl.innerText = list[vSlideIndex].title;
+            if (bodyEl) bodyEl.innerHTML = list[vSlideIndex].body;
+            if (countEl) countEl.innerText = (lang === 'hi') ? `पृष्ठ ${vSlideIndex + 1} / ${list.length}` : `Page ${vSlideIndex + 1} of ${list.length}`;
+        }
+
+        window.changeSlide = function(dir) {
+            vSlideIndex = (vSlideIndex + dir + 2) % 2;
+            renderVisionSlide();
+        };
+
+        const oldToggleLang = window.toggleSiteLanguage;
+        window.toggleSiteLanguage = function() {
+            if (typeof oldToggleLang === 'function') oldToggleLang();
+            renderVisionSlide();
+        };
+
+        window.addEventListener('DOMContentLoaded', renderVisionSlide);
+        setTimeout(renderVisionSlide, 200);
+    </script>
 </body>
 </html>
+

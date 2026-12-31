@@ -1,24 +1,52 @@
-/* PYPTEST - Main Application Logic */
+/* PYPTEST - 6-Theme Adaptive Engine, Full Hindi <-> English & Two-Tone Brand */
 
 let siteConfig = null;
 let currentSlide = 0;
+let currentTheme = localStorage.getItem('pyptest_theme') || 'blue';
+let currentLang = localStorage.getItem('pyptest_lang') || 'en';
+
+const founderSlidesBilingual = {
+    en: [
+        {
+            title: "Founder's Note • Page 1",
+            body: "In villages and small towns, dreams are always bigger than resources. No proper guidance, no expensive coaching—just one belief that if students get the right direction and authentic question papers, anyone can succeed.<br><br><strong>PYPTEST</strong> was started with this mission so that every student in India gets the best Previous Year Papers and Mock Tests without any financial barrier."
+        },
+        {
+            title: "Our Mission • Page 2",
+            body: "More than just building a website, we are creating a clear roadmap for millions of aspirants who work hard day and night but struggle to understand the real exam pattern.<br><br>With accurate Hindi and English explanations for every paper, <strong>PYPTEST</strong> stands with every learner who says—<em>'I am ready, just show me the right path.'</em>"
+        }
+    ],
+    hi: [
+        {
+            title: "Founder's Note • पृष्ठ 1",
+            body: "गाँव और छोटे शहरों में सपने हमेशा संसाधनों से बड़े होते हैं। न सही मार्गदर्शन, न महंगी कोचिंग—बस एक ही विश्वास कि अगर सही दिशा और असली प्रश्न पत्र मिल जाएं, तो हर विद्यार्थी सफलता पा सकता है।<br><br><strong>PYPTEST</strong> की शुरुआत इसी उद्देश्य से हुई है कि भारत के हर छात्र को बिना किसी आर्थिक बाधा के सर्वोत्तम Previous Year Papers और Mock Tests मिल सकें।"
+        },
+        {
+            title: "Our Mission • पृष्ठ 2",
+            body: "सिर्फ़ एक वेबसाइट बनाने से बढ़कर, हम उन लाखों अभ्यर्थियों के लिए एक स्पष्ट रास्ता बना रहे हैं जो दिन-रात मेहनत करते हैं लेकिन यह नहीं समझ पाते कि परीक्षा का असली पैटर्न क्या है।<br><br>हर प्रश्न पत्र की सटीक हिंदी और अंग्रेजी व्याख्या के साथ, <strong>PYPTEST</strong> हर उस छात्र के साथ खड़ा है जो कहता है—<em>'मैं तैयार हूँ, बस सही रास्ता दिखा दो।'</em>"
+        }
+    ]
+};
 
 document.addEventListener('DOMContentLoaded', async () => {
     siteConfig = await loadMasterConfig();
     applyVisibilityControls();
     renderSidebarMenu();
     renderExamCategories();
-    renderFounderSlider();
+    setSiteTheme(currentTheme);
+    applyLanguage(currentLang);
 });
+
+function formatTwoToneBrand(htmlStr) {
+    return htmlStr.replace(/PYPTEST/g, 'PYP<span style="color:var(--accent); font-weight:800;">TEST</span>');
+}
 
 function applyVisibilityControls() {
     const hc = siteConfig.headerControls;
     const sec = siteConfig.sections;
-
     setElDisplay('btnLogin', hc.loginButton.visible);
     setElDisplay('btnInstall', hc.installButton.visible);
     setElDisplay('searchBarBox', hc.searchBar.visible);
-
     setElDisplay('sec-exams', sec.chooseExam.visible);
     setElDisplay('sec-testseries', sec.newTestSeries.visible);
     setElDisplay('sec-vision', sec.founderVision.visible);
@@ -33,7 +61,6 @@ function setElDisplay(id, isVisible) {
 function renderSidebarMenu() {
     const container = document.getElementById('dynamicSidebarItems');
     if (!container) return;
-
     const visibleItems = siteConfig.sidebarMenu.filter(item => item.visible);
     container.innerHTML = visibleItems.map((item, idx) => {
         const badgeHtml = item.badge
@@ -52,27 +79,18 @@ function renderSidebarMenu() {
 function renderExamCategories() {
     const tabsBox = document.getElementById('obTabs');
     if (!tabsBox) return;
-
     const visibleCats = siteConfig.categories.filter(c => c.visible);
-    if (visibleCats.length === 0) {
-        tabsBox.innerHTML = '';
-        document.getElementById('examGrid').innerHTML = '';
-        return;
-    }
-
     tabsBox.innerHTML = visibleCats.map((cat, idx) => `
         <button class="ob-tab ${idx === 0 ? 'active' : ''}" onclick="selectCat('${cat.id}', this)">
             ${cat.name}
         </button>
     `).join('');
-
-    renderExamCards(visibleCats[0].id);
+    if (visibleCats.length > 0) renderExamCards(visibleCats[0].id);
 }
 
 function renderExamCards(catId) {
     const grid = document.getElementById('examGrid');
     if (!grid) return;
-
     const visibleExams = siteConfig.exams.filter(ex => ex.cat === catId && ex.visible);
     grid.innerHTML = visibleExams.map(ex => `
         <a href="#sec-testseries" class="ob-card">
@@ -97,12 +115,10 @@ function searchExam() {
     }
     const visibleCatIds = siteConfig.categories.filter(c => c.visible).map(c => c.id);
     const matches = siteConfig.exams.filter(ex =>
-        ex.visible &&
-        visibleCatIds.includes(ex.cat) &&
+        ex.visible && visibleCatIds.includes(ex.cat) &&
         (ex.name.toLowerCase().includes(q) || ex.code.toLowerCase().includes(q))
     );
-    const grid = document.getElementById('examGrid');
-    grid.innerHTML = matches.map(ex => `
+    document.getElementById('examGrid').innerHTML = matches.map(ex => `
         <a href="#sec-testseries" class="ob-card">
             <div class="ob-emblem" style="background:${ex.bg}; color:${ex.fg};">${ex.code}</div>
             <span>${ex.name}</span>
@@ -110,54 +126,32 @@ function searchExam() {
     `).join('');
 }
 
-function renderFounderSlider() {
-    const fp = siteConfig.founderProfile;
-    if (!fp || !fp.pages || fp.pages.length === 0) return;
-
-    document.getElementById('founderNameDisplay').innerText = fp.name;
-    document.getElementById('founderRoleDisplay').innerText = fp.role;
-    document.getElementById('founderSignDisplay').innerText = fp.name;
-
-    const avatarBox = document.getElementById('founderImgBox');
-    if (fp.imageUrl && fp.imageUrl.trim() !== '') {
-        avatarBox.innerHTML = `<img src="${fp.imageUrl}" alt="${fp.name}">`;
-    } else {
-        avatarBox.innerText = 'KR';
-    }
-
-    updateSlideContent();
+function setSiteTheme(themeName) {
+    currentTheme = themeName;
+    localStorage.setItem('pyptest_theme', themeName);
+    document.body.className = (themeName === 'blue') ? '' : `theme-${themeName}`;
+    document.querySelectorAll('.swatch-btn').forEach(b => b.classList.remove('active'));
+    const activeSw = document.getElementById(`sw-${themeName}`);
+    if (activeSw) activeSw.classList.add('active');
 }
 
 function changeSlide(dir) {
-    const total = siteConfig.founderProfile.pages.length;
-    currentSlide = (currentSlide + dir + total) % total;
+    const pages = founderSlidesBilingual[currentLang] || founderSlidesBilingual.en;
+    currentSlide = (currentSlide + dir + pages.length) % pages.length;
     updateSlideContent();
 }
 
 function updateSlideContent() {
-    const pages = siteConfig.founderProfile.pages;
-    document.getElementById('noteTitle').innerText = pages[currentSlide].title;
-    document.getElementById('noteBody').innerHTML = pages[currentSlide].body;
-    document.getElementById('pageCount').innerText = `Page ${currentSlide + 1} of ${pages.length}`;
+    const pages = founderSlidesBilingual[currentLang] || founderSlidesBilingual.en;
+    const titleEl = document.getElementById('noteTitle');
+    const bodyEl = document.getElementById('noteBody');
+    const countEl = document.getElementById('pageCount');
+    if (titleEl) titleEl.innerText = pages[currentSlide].title;
+    if (bodyEl) bodyEl.innerHTML = formatTwoToneBrand(pages[currentSlide].body);
+    if (countEl) countEl.innerText = (currentLang === 'hi')
+        ? `पृष्ठ ${currentSlide + 1} / ${pages.length}`
+        : `Page ${currentSlide + 1} of ${pages.length}`;
 }
-
-function toggleMenu() {
-    const sb = document.getElementById('sidebar');
-    const ov = document.getElementById('overlay');
-    sb.classList.toggle('open');
-    ov.style.display = sb.classList.contains('open') ? 'block' : 'none';
-}
-
-function toggleFaq(el) {
-    const ans = el.nextElementSibling;
-    ans.style.display = (ans.style.display === 'block') ? 'none' : 'block';
-}
-/* Bilingual Language Switcher (English <-> Hindi) */
-let currentLang = localStorage.getItem('pyptest_lang') || 'en';
-
-document.addEventListener('DOMContentLoaded', () => {
-    applyLanguage(currentLang);
-});
 
 function toggleSiteLanguage() {
     currentLang = (currentLang === 'en') ? 'hi' : 'en';
@@ -175,17 +169,21 @@ function applyLanguage(lang) {
     const faqHead = document.querySelector('.faq-sec h2');
     const installBtn = document.getElementById('btnInstall');
     const loginBtn = document.getElementById('btnLogin');
+    const faqQ = document.querySelector('.faq-q span:first-child');
+    const faqA = document.querySelector('.faq-a');
 
     if (lang === 'hi') {
         if (btn) btn.classList.add('hindi-active');
         if (searchInput) searchInput.placeholder = "परीक्षा, PYQ, मॉक टेस्ट खोजें...";
-        if (obTitle) obTitle.innerText = "अपनी परीक्षा चुनें (Choose Your Exam)";
+        if (obTitle) obTitle.innerText = "अपनी परीक्षा चुनें";
         if (tbTitle) tbTitle.innerText = "आपके लिए नई टेस्ट सीरीज़";
         if (visionPill) visionPill.innerText = "हमारा विज़न";
         if (visionHead) visionHead.innerHTML = "हर विद्यार्थी को मिले <span>सफलता का समान अवसर।</span>";
-        if (faqHead) faqHead.innerHTML = "अक्सर पूछे जाने वाले <span>सवाल (FAQ)</span>";
+        if (faqHead) faqHead.innerHTML = "अक्सर पूछे जाने वाले <span>सवाल</span>";
         if (installBtn) installBtn.innerText = "📲 ऐप इंस्टॉल करें";
         if (loginBtn) loginBtn.innerText = "लॉगिन / साइनअप";
+        if (faqQ) faqQ.innerHTML = formatTwoToneBrand("क्या PYPTEST पर सभी Previous Year Papers फ्री हैं?");
+        if (faqA) faqA.innerHTML = formatTwoToneBrand("हाँ, PYPTEST पर BPSC, Bihar Daroga, BSSC, SSC, Banking और Railway के Previous Year Papers व डेली क्विज़ हिंदी और अंग्रेजी दोनों भाषाओं में बिल्कुल फ्री उपलब्ध हैं।");
     } else {
         if (btn) btn.classList.remove('hindi-active');
         if (searchInput) searchInput.placeholder = "Search Exams, PYQs, Test Series...";
@@ -196,6 +194,4 @@ function applyLanguage(lang) {
         if (faqHead) faqHead.innerHTML = "Frequently Asked <span>Questions</span>";
         if (installBtn) installBtn.innerText = "📲 Install App";
         if (loginBtn) loginBtn.innerText = "Login / Signup";
-    }
-}
-
+        if (faqQ) faqQ.innerHTML = formatTwoToneBrand("Are all Previous Year Papers free on PYPTEST?");

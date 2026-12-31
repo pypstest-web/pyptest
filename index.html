@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -7,65 +8,69 @@
     <link rel="stylesheet" href="css/theme.css">
     <link rel="stylesheet" href="css/sidebar.css">
     <link rel="stylesheet" href="css/sections.css">
-   <link rel="stylesheet" href="css/responsive.css">
-    
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        .brand-pyp { color: #000000; font-weight: 800; }
+        .brand-test { color: #2563eb; font-weight: 800; }
+        #founderSignDisplay { display: none !important; }
+    </style>
 </head>
 <body>
 
     <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
     <aside class="sidebar" id="sidebar">
         <div class="sb-header">
-            <a href="#" class="sb-logo">PYP<span>TEST</span></a>
-            <button class="close-btn" onclick="toggleMenu()">✕</button>
+            <a href="#" class="sb-logo"><span class="brand-pyp">PYP</span><span class="brand-test">TEST</span></a>
+            <button class="close-btn" onclick="toggleMenu()">X</button>
         </div>
-        <div class="sb-group">TESTS & LEARN</div>
+        <div class="sb-group" data-en="TESTS & LEARN" data-hi="टेस्ट और पढ़ाई">टेस्ट और पढ़ाई</div>
         <div id="dynamicSidebarItems"></div>
     </aside>
 
     <header>
         <div class="left-nav">
             <button class="menu-btn" onclick="toggleMenu()">☰</button>
-            <a href="#" class="logo">PYP<span>TEST</span></a>
+            <a href="#" class="logo"><span class="brand-pyp">PYP</span><span class="brand-test">TEST</span></a>
         </div>
         <div class="search-bar" id="searchBarBox">
-            <input type="text" id="searchInput" placeholder="Search Exams, PYQs, Test Series..." onkeyup="searchExam()">
+            <input type="text" id="searchInput" placeholder="Search Exams, PYQs, Test Series..." data-en-ph="Search Exams, PYQs, Test Series..." data-hi-ph="परीक्षा, पुराने पेपर, टेस्ट सीरीज़ खोजें...">
         </div>
         <div class="right-btns">
-                        <div class="lang-toggle" id="langToggleBtn" onclick="toggleSiteLanguage()" title="Switch Language (English / हिंदी)">
+            <div class="lang-toggle" id="langToggleBtn" onclick="switchFullLanguage()">
                 <div class="lang-knob"></div>
                 <span class="lbl-e">E</span>
                 <span class="lbl-h">H</span>
-                        </div>
-            <button class="btn-install" id="btnInstall" onclick="alert('Chrome Menu (⋮) > Install App दबाकर इसे सीधे अपने फ़ोन में इंस्टॉल करें!')">📲 Install App</button>
-            <button class="btn-login" id="btnLogin">Login / Signup</button>
+            </div>
+            <button class="btn-install" id="btnInstall" onclick="alert('Chrome Menu (⋮) > Install App')" data-en="Install App" data-hi="ऐप इंस्टॉल करें">Install App</button>
+            <button class="btn-login" id="btnLogin" data-en="Login / Signup" data-hi="लॉगिन / साइनअप">Login / Signup</button>
         </div>
     </header>
 
     <div class="container">
 
         <section id="sec-exams">
-            <h2 class="ob-title">Choose Your Exam</h2>
-            <div class="ob-tabs" id="obTabs"></div>
+            <h2 class="ob-title" id="obTabs" data-en="Choose Your Exam" data-hi="अपनी परीक्षा चुनें">Choose Your Exam</h2>
+            <div class="ob-tabs" id="obTabsList"></div>
             <div class="ob-grid" id="examGrid"></div>
         </section>
 
         <section class="tb-section" id="sec-testseries">
             <div class="tb-header">
-                <span class="tb-new-badge">NEW</span>
-                <h2>New Test Series for you</h2>
+                <span class="tb-new-badge" data-en="NEW" data-hi="नया">NEW</span>
+                <h2 data-en="New Test Series for you" data-hi="आपके लिए नई टेस्ट सीरीज़">New Test Series for you</h2>
             </div>
 
             <div class="tb-scroll">
                 <a href="#" class="tb-card">
                     <div class="tb-card-top">
                         <div class="tb-icon">BPSC</div>
-                        <div class="tb-title">71st BPSC Prelims Mock Test Series 2026-27</div>
+                        <div class="tb-title" data-en="71st BPSC Prelims Mock Test Series 2026-27" data-hi="71वीं BPSC प्रारंभिक परीक्षा मॉक टेस्ट सीरीज़ 2026-27">71st BPSC Prelims Mock Test Series 2026-27</div>
                     </div>
                     <div>
                         <div class="tb-meta-row">
-                            <span class="tb-tag-new">NEW</span>
-                            <span class="tb-total">325 Total Tests</span>
-                            <span class="tb-free">5 Free</span>
+                            <span class="tb-tag-new" data-en="NEW" data-hi="नया">NEW</span>
+                            <span class="tb-total" data-en="325 Total Tests" data-hi="कुल 325 टेस्ट">325 Total Tests</span>
+                            <span class="tb-free" data-en="5 Free" data-hi="5 मुफ़्त">5 Free</span>
                         </div>
                         <div class="tb-lang">🌐 English, Hindi</div>
                     </div>
@@ -74,13 +79,13 @@
                 <a href="#" class="tb-card">
                     <div class="tb-card-top">
                         <div class="tb-icon" style="color:#b91c1c;">BPSSC</div>
-                        <div class="tb-title">Bihar Police Daroga (SI) Mock Test Series 2026-27</div>
+                        <div class="tb-title" data-en="Bihar Police Daroga (SI) Mock Test Series 2026-27" data-hi="बिहार पुलिस दरोगा (SI) मॉक टेस्ट सीरीज़ 2026-27">Bihar Police Daroga (SI) Mock Test Series 2026-27</div>
                     </div>
                     <div>
                         <div class="tb-meta-row">
-                            <span class="tb-tag-new">NEW</span>
-                            <span class="tb-total">354 Total Tests</span>
-                            <span class="tb-free">4 Free</span>
+                            <span class="tb-tag-new" data-en="NEW" data-hi="नया">NEW</span>
+                            <span class="tb-total" data-en="354 Total Tests" data-hi="कुल 354 टेस्ट">354 Total Tests</span>
+                            <span class="tb-free" data-en="4 Free" data-hi="4 मुफ़्त">4 Free</span>
                         </div>
                         <div class="tb-lang">🌐 English, Hindi</div>
                     </div>
@@ -89,13 +94,13 @@
                 <a href="#" class="tb-card">
                     <div class="tb-card-top">
                         <div class="tb-icon" style="color:#be185d;">UGC</div>
-                        <div class="tb-title">UGC NET (Paper I & II) June 2027 Mock Test</div>
+                        <div class="tb-title" data-en="UGC NET (Paper I & II) June 2027 Mock Test" data-hi="UGC NET (पेपर I और II) जून 2027 मॉक टेस्ट">UGC NET (Paper I & II) June 2027 Mock Test</div>
                     </div>
                     <div>
                         <div class="tb-meta-row">
-                            <span class="tb-tag-new">NEW</span>
-                            <span class="tb-total">2085 Total Tests</span>
-                            <span class="tb-free">21 Free</span>
+                            <span class="tb-tag-new" data-en="NEW" data-hi="नया">NEW</span>
+                            <span class="tb-total" data-en="2085 Total Tests" data-hi="कुल 2085 टेस्ट">2085 Total Tests</span>
+                            <span class="tb-free" data-en="21 Free" data-hi="21 मुफ़्त">21 Free</span>
                         </div>
                         <div class="tb-lang">🌐 English, Hindi</div>
                     </div>
@@ -104,13 +109,13 @@
                 <a href="#" class="tb-card">
                     <div class="tb-card-top">
                         <div class="tb-icon" style="color:#15803d;">BSSC</div>
-                        <div class="tb-title">BSSC Inter Level & CGL Prelims Mock Test Series</div>
+                        <div class="tb-title" data-en="BSSC Inter Level & CGL Prelims Mock Test Series" data-hi="BSSC इंटर लेवल और CGL प्रारंभिक मॉक टेस्ट सीरीज़">BSSC Inter Level & CGL Prelims Mock Test Series</div>
                     </div>
                     <div>
                         <div class="tb-meta-row">
-                            <span class="tb-tag-new">NEW</span>
-                            <span class="tb-total">226 Total Tests</span>
-                            <span class="tb-free">3 Free</span>
+                            <span class="tb-tag-new" data-en="NEW" data-hi="नया">NEW</span>
+                            <span class="tb-total" data-en="226 Total Tests" data-hi="कुल 226 टेस्ट">226 Total Tests</span>
+                            <span class="tb-free" data-en="3 Free" data-hi="3 मुफ़्त">3 Free</span>
                         </div>
                         <div class="tb-lang">🌐 English, Hindi</div>
                     </div>
@@ -119,15 +124,15 @@
         </section>
 
         <section class="vision-sec" id="sec-vision">
-            <span class="vision-pill">Our Vision</span>
-            <h2 class="vision-heading">Ensuring Every Learner Gets a <span>Fair Chance At Livelihood.</span></h2>
+            <span class="vision-pill" data-en="Our Vision" data-hi="हमारा उद्देश्य">Our Vision</span>
+            <h2 class="vision-heading" data-en="Ensuring Every Learner Gets a <span>Fair Chance At Livelihood.</span>" data-hi="हर विद्यार्थी को <span>आजीविका का समान अवसर</span> सुनिश्चित करना।">Ensuring Every Learner Gets a <span>Fair Chance At Livelihood.</span></h2>
 
             <div class="note-wrapper">
                 <button class="nav-arrow light prev-arrow" onclick="changeSlide(-1)">‹</button>
                 <div class="note-back-card"></div>
 
                 <div class="note-card">
-                    <div class="note-label" id="noteTitle">Founder's Note • Page 1</div>
+                    <div class="note-label" id="noteTitle" data-en="Founder's Note • Page 1" data-hi="संस्थापक का संदेश • पृष्ठ 1">Founder's Note • Page 1</div>
                     <div class="note-text" id="noteBody"></div>
                     <div class="note-footer">
                         <div class="signature" id="founderSignDisplay"></div>
@@ -135,10 +140,7 @@
                             <div class="founder-avatar" id="founderImgBox">KR</div>
                             <div>
                                 <div class="founder-name" id="founderNameDisplay">Kumar Rustam</div>
-                                
-<div class="founder-role" id="founderRoleDisplay">Founder &amp; CEO, <span style="color: #000000; font-weight: 800;">PYP</span><span style="color: #2563eb; font-weight: 800;">TEST</span></div>
-
-
+                                <div class="founder-role" id="founderRoleDisplay">Founder &amp; CEO, <span class="brand-pyp">PYP</span><span class="brand-test">TEST</span></div>
                             </div>
                         </div>
                     </div>
@@ -150,15 +152,22 @@
         </section>
 
         <section class="faq-sec" id="sec-faq">
-            <h2>Frequently Asked <span>Questions</span></h2>
+            <h2 data-en="Frequently Asked <span>Questions</span>" data-hi="अक्सर पूछे जाने वाले <span>सवाल</span>">Frequently Asked <span>Questions</span></h2>
             <div class="faq-list">
                 <div class="faq-item">
-                    <div class="faq-q" onclick="toggleFaq(this)"><span>क्या PYPTEST.COM पर सभी Previous Year Papers फ्री हैं?</span><span>⌄</span></div>
-                    <div class="faq-a">हाँ, हमारी वेबसाइट पर BPSC, Bihar Daroga, BSSC, SSC, Banking और Railway के Previous Year Papers व डेली क्विज़ हिंदी और अंग्रेजी दोनों भाषाओं में बिल्कुल फ्री उपलब्ध हैं।</div>
+                    <div class="faq-q" onclick="toggleFaq(this)">
+                        <span data-en="Are all Previous Year Papers on <span class='brand-pyp'>PYP</span><span class='brand-test'>TEST</span>.COM free?" data-hi="क्या <span class='brand-pyp'>PYP</span><span class='brand-test'>TEST</span>.COM पर सभी Previous Year Papers फ्री हैं?">क्या <span class="brand-pyp">PYP</span><span class="brand-test">TEST</span>.COM पर सभी Previous Year Papers फ्री हैं?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-a" data-en="Yes, on our website <span class='brand-pyp'>PYP</span><span class='brand-test'>TEST</span>, Previous Year Papers and Daily Quizzes for BPSC, Bihar Daroga, BSSC, SSC, Banking, and Railway are completely free in both Hindi and English." data-hi="हाँ, हमारी वेबसाइट <span class='brand-pyp'>PYP</span><span class='brand-test'>TEST</span> पर BPSC, Bihar Daroga, BSSC, SSC, Banking और Railway के Previous Year Papers व डेली क्विज़ हिंदी और अंग्रेजी दोनों भाषाओं में बिल्कुल फ्री उपलब्ध हैं।">हाँ, हमारी वेबसाइट <span class="brand-pyp">PYP</span><span class="brand-test">TEST</span> पर BPSC, Bihar Daroga, BSSC, SSC, Banking और Railway के Previous Year Papers व डेली क्विज़ हिंदी और अंग्रेजी दोनों भाषाओं में बिल्कुल फ्री उपलब्ध हैं।</div>
                 </div>
+
                 <div class="faq-item">
-                    <div class="faq-q" onclick="toggleFaq(this)"><span>क्या मैं इसे बिना Play Store के अपने मोबाइल में ऐप की तरह इंस्टॉल कर सकता हूँ?</span><span>⌄</span></div>
-                    <div class="faq-a">जी हाँ, आप ऊपर दिए गए "Install App" बटन या Chrome ब्राउज़र के मेनू में जाकर इसे सीधे अपने मोबाइल की होम स्क्रीन पर ऐप की तरह इंस्टॉल कर सकते हैं।</div>
+                    <div class="faq-q" onclick="toggleFaq(this)">
+                        <span data-en="Can I install <span class='brand-pyp'>PYP</span><span class='brand-test'>TEST</span> on my mobile like an app without Play Store?" data-hi="क्या मैं इसे बिना Play Store के अपने मोबाइल में ऐप की तरह इंस्टॉल कर सकता हूँ?">क्या मैं इसे बिना Play Store के अपने मोबाइल में ऐप की तरह इंस्टॉल कर सकता हूँ?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-a" data-en="Yes, you can install <span class='brand-pyp'>PYP</span><span class='brand-test'>TEST</span> directly as a Web App using the 'Install App' button above or from Chrome browser menu." data-hi="जी हाँ, आप ऊपर दिए गए 'Install App' बटन या Chrome ब्राउज़र मेनू से <span class='brand-pyp'>PYP</span><span class='brand-test'>TEST</span> को सीधे ऐप की तरह इंस्टॉल कर सकते हैं।">जी हाँ, आप ऊपर दिए गए 'Install App' बटन या Chrome ब्राउज़र मेनू से <span class="brand-pyp">PYP</span><span class="brand-test">TEST</span> को सीधे ऐप की तरह इंस्टॉल कर सकते हैं।</div>
                 </div>
             </div>
         </section>
@@ -168,41 +177,65 @@
     <footer>
         <div class="footer-grid">
             <div class="f-col">
-                <a href="#" class="logo" style="display:inline-block; margin-bottom:10px;">PYP<span>TEST</span></a>
-                <p style="color:#475569; line-height:1.5;">India's Clean & Fast Bilingual Previous Year Papers and Mock Test Platform.</p>
+                <a href="#" class="logo" style="display:inline-block; margin-bottom:10px;"><span class="brand-pyp">PYP</span><span class="brand-test">TEST</span></a>
+                <p style="color:#475569; line-height:1.5;" data-en="India's Clean & Fast Bilingual Previous Year Papers and Mock Test Platform." data-hi="भारत का तेज़ और सरल द्विभाषी प्रीवियस ईयर पेपर्स और मॉक टेस्ट प्लेटफॉर्म।">India's Clean & Fast Bilingual Previous Year Papers and Mock Test Platform.</p>
             </div>
+
             <div class="f-col">
-                <h4>Bihar & State Exams</h4>
+                <h4 data-en="Bihar & State Exams" data-hi="बिहार और राज्य परीक्षाएं">Bihar & State Exams</h4>
                 <a href="#sec-exams">BPSC PCS Prelims</a>
                 <a href="#sec-exams">Bihar Daroga (SI)</a>
                 <a href="#sec-exams">BSSC Inter Level</a>
                 <a href="#sec-exams">BPSC TRE Teacher</a>
             </div>
+
             <div class="f-col">
-                <h4>Central & Banking Exams</h4>
+                <h4 data-en="Central & Banking Exams" data-hi="केंद्रीय और बैंकिंग परीक्षाएं">Central & Banking Exams</h4>
                 <a href="#sec-exams">SSC CGL & CHSL</a>
                 <a href="#sec-exams">RRB NTPC & Group D</a>
                 <a href="#sec-exams">SBI & IBPS Banking</a>
                 <a href="#sec-exams">CTET & UGC NET</a>
             </div>
+
             <div class="f-col">
-                <h4>Important Links</h4>
-                <a href="#sec-vision">About Founder</a>
-                <a href="#sec-faq">FAQs</a>
-                <a href="#">Privacy Policy</a>
-                <a href="#">Terms & Conditions</a>
+                <h4 data-en="Important Links" data-hi="महत्वपूर्ण लिंक">Important Links</h4>
+                <a href="#sec-vision" data-en="About Founder" data-hi="संस्थापक के बारे में">About Founder</a>
+                <a href="#sec-faq" data-en="FAQs" data-hi="सामान्य प्रश्न (FAQs)">FAQs</a>
+                <a href="#" data-en="Privacy Policy" data-hi="गोपनीयता नीति">Privacy Policy</a>
+                <a href="#" data-en="Terms & Conditions" data-hi="नियम एवं शर्तें">Terms & Conditions</a>
             </div>
         </div>
 
         <div class="footer-bottom">
-            <div>Responsible Disclosure Program • Terms & Conditions • Privacy Policy</div>
-            <div>© 2026 PYPTEST.COM. All rights reserved.</div>
+            <div data-en="Responsible Disclosure Program • Terms & Conditions • Privacy Policy" data-hi="जिम्मेदार प्रकटीकरण कार्यक्रम • नियम एवं शर्तें • गोपनीयता नीति">Responsible Disclosure Program • Terms & Conditions • Privacy Policy</div>
+            <div>© 2026 <span class="brand-pyp">PYP</span><span class="brand-test">TEST</span>.COM. <span data-en="All rights reserved." data-hi="सर्वाधिकार सुरक्षित।">All rights reserved.</span></div>
         </div>
 
-        <div class="giant-watermark">PYPTEST</div>
+        <div class="giant-watermark"><span class="brand-pyp" style="opacity:0.08;">PYP</span><span class="brand-test" style="opacity:0.08;">TEST</span></div>
     </footer>
 
     <script src="data/site-data.js"></script>
     <script src="js/app.js"></script>
+    <script>
+        let currentSiteLang = 'en';
+        function switchFullLanguage() {
+            currentSiteLang = (currentSiteLang === 'en') ? 'hi' : 'en';
+            if (typeof toggleSiteLanguage === 'function') {
+                toggleSiteLanguage();
+            }
+            document.querySelectorAll('[data-en]').forEach(el => {
+                el.innerHTML = el.getAttribute('data-' + currentSiteLang);
+            });
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput) {
+                searchInput.placeholder = searchInput.getAttribute('data-' + currentSiteLang + '-ph');
+            }
+            const roleEl = document.getElementById('founderRoleDisplay');
+            if (roleEl && !roleEl.innerHTML.includes('brand-pyp')) {
+                roleEl.innerHTML = roleEl.innerHTML.replace(/PYPTEST/g, '<span class="brand-pyp">PYP</span><span class="brand-test">TEST</span>');
+            }
+        }
+    </script>
 </body>
 </html>
+

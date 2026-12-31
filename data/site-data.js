@@ -77,4 +77,126 @@ const defaultSiteConfig = {
         { id: "ex_ibps_po", cat: "banking", name: "IBPS PO", code: "IBPS", bg: "#e0f2fe", fg: "#0369a1", visible: true },
         { id: "ex_ibps_clk", cat: "banking", name: "IBPS Clerk", code: "IBPS", bg: "#e0f2fe", fg: "#0369a1", visible: true },
         { id: "ex_nicl_ao", cat: "banking", name: "NICL AO", code: "NICL", bg: "#d1fae5", fg: "#047857", visible: true },
-];
+
+        { id: "ex_nicl_asst", cat: "banking", name: "NICL Assistant", code: "NICL", bg: "#d1fae5", fg: "#047857", visible: true },
+        { id: "ex_niacl_ao", cat: "banking", name: "NIACL AO", code: "NIACL", bg: "#dbeafe", fg: "#1d4ed8", visible: true },
+        { id: "ex_niacl_asst", cat: "banking", name: "NIACL Assistant", code: "NIACL", bg: "#dbeafe", fg: "#1d4ed8", visible: true },
+        { id: "ex_ibps_so_it", cat: "banking", name: "IBPS SO IT", code: "IBPS", bg: "#e0f2fe", fg: "#0369a1", visible: true },
+        { id: "ex_ibps_so_m", cat: "banking", name: "IBPS SO Marketing", code: "IBPS", bg: "#e0f2fe", fg: "#0369a1", visible: true },
+        { id: "ex_ibps_so", cat: "banking", name: "IBPS SO", code: "IBPS", bg: "#e0f2fe", fg: "#0369a1", visible: true },
+        { id: "ex_ibps_afo", cat: "banking", name: "IBPS AFO", code: "IBPS", bg: "#e0f2fe", fg: "#0369a1", visible: true },
+        { id: "ex_lic_aao", cat: "banking", name: "LIC AAO", code: "LIC", bg: "#fef9c3", fg: "#1e3a8a", visible: true },
+        { id: "ex_lic_so", cat: "banking", name: "LIC AAO SO/ AE Specialist", code: "LIC", bg: "#fef9c3", fg: "#1e3a8a", visible: true },
+        { id: "ex_lic_ado", cat: "banking", name: "LIC ADO", code: "LIC", bg: "#fef9c3", fg: "#1e3a8a", visible: true },
+        { id: "ex_lic_asst", cat: "banking", name: "LIC Assistant Exam", code: "LIC", bg: "#fef9c3", fg: "#1e3a8a", visible: true },
+        { id: "ex_lic_hfl", cat: "banking", name: "LIC HFL", code: "LIC HFL", bg: "#fef9c3", fg: "#1e3a8a", visible: true },
+        { id: "ex_rbi_asst", cat: "banking", name: "RBI Assistant", code: "RBI", bg: "#f1f5f9", fg: "#0f172a", visible: true },
+        { id: "ex_bob_lbo", cat: "banking", name: "BoB LBO", code: "BOB", bg: "#ffedd5", fg: "#c2410c", visible: true },
+        { id: "ex_sbi_app", cat: "banking", name: "SBI Apprentice", code: "SBI", bg: "#1e3a8a", fg: "#ffffff", visible: true },
+        { id: "ex_bom", cat: "banking", name: "Bank of MH Manipal", code: "BOM", bg: "#e0f2fe", fg: "#0284c7", visible: true },
+        { id: "ex_canara", cat: "banking", name: "Canara Bank PO", code: "CANARA", bg: "#fef9c3", fg: "#0369a1", visible: true },
+        { id: "ex_ecgc", cat: "banking", name: "ECGC PO", code: "ECGC", bg: "#dbeafe", fg: "#1d4ed8", visible: true },
+        { id: "ex_esic_sso", cat: "banking", name: "ESIC SSO", code: "ESIC", bg: "#fee2e2", fg: "#b91c1c", visible: true },
+        { id: "ex_esic_udc", cat: "banking", name: "ESIC UDC", code: "ESIC", bg: "#fee2e2", fg: "#b91c1c", visible: true },
+        { id: "ex_ippb", cat: "banking", name: "IPPB Officer", code: "IPPB", bg: "#fee2e2", fg: "#991b1b", visible: true },
+        { id: "ex_nb_clk", cat: "banking", name: "Nainital Bank Clerk", code: "NB", bg: "#fee2e2", fg: "#b91c1c", visible: true },
+        { id: "ex_nb_po", cat: "banking", name: "Nainital Bank PO", code: "NB", bg: "#fee2e2", fg: "#b91c1c", visible: true },
+        { id: "ex_nhb", cat: "banking", name: "NHB Assistant Manager", code: "NHB", bg: "#dbeafe", fg: "#1e3a8a", visible: true },
+        { id: "ex_oicl", cat: "banking", name: "OICL AO", code: "OICL", bg: "#e0e7ff", fg: "#3730a3", visible: true },
+        { id: "ex_pnb_it", cat: "banking", name: "PNB IT Officer", code: "PNB", bg: "#fee2e2", fg: "#991b1b", visible: true },
+        { id: "ex_cwc", cat: "banking", name: "Central Warehousing Corp", code: "CWC", bg: "#fee2e2", fg: "#dc2626", visible: true },
+        { id: "ex_epfo_asst", cat: "banking", name: "EPFO Assistant", code: "EPFO", bg: "#dcfce7", fg: "#15803d", visible: true },
+        { id: "ex_fci_mgr", cat: "banking", name: "FCI Manager", code: "FCI", bg: "#dcfce7", fg: "#15803d", visible: true },
+        { id: "ex_fci", cat: "banking", name: "Food Corporation of India", code: "FCI", bg: "#dcfce7", fg: "#15803d", visible: true },
+        { id: "ex_sbi_cbo", cat: "banking", name: "SBI CBO", code: "SBI", bg: "#1e3a8a", fg: "#ffffff", visible: true },
+        { id: "ex_esic_steno", cat: "banking", name: "ESIC Stenographer", code: "ESIC", bg: "#fee2e2", fg: "#b91c1c", visible: true },
+        { id: "ex_esic_mts", cat: "banking", name: "ESIC MTS", code: "ESIC", bg: "#fee2e2", fg: "#b91c1c", visible: true },
+        { id: "ex_boi", cat: "banking", name: "BOI Credit Officer", code: "BOI", bg: "#e0f2fe", fg: "#0284c7", visible: true },
+        { id: "ex_pnb_so", cat: "banking", name: "PNB SO Credit Officer", code: "PNB", bg: "#fee2e2", fg: "#991b1b", visible: true },
+        { id: "ex_epfo_ssa", cat: "banking", name: "EPFO SSA", code: "EPFO", bg: "#e0e7ff", fg: "#1e3a8a", visible: true },
+        { id: "ex_ssc_cgl", cat: "ssc", name: "SSC CGL", code: "SSC", bg: "#fee2e2", fg: "#991b1b", visible: true },
+        { id: "ex_ssc_chsl", cat: "ssc", name: "SSC CHSL", code: "SSC", bg: "#fee2e2", fg: "#991b1b", visible: true },
+        { id: "ex_dp_const", cat: "ssc", name: "Delhi Police Constable", code: "DP", bg: "#dbeafe", fg: "#1e3a8a", visible: true },
+        { id: "ex_dp_hc", cat: "ssc", name: "Delhi Police Head Constable", code: "DP", bg: "#dbeafe", fg: "#1e3a8a", visible: true },
+        { id: "ex_dp_drv", cat: "ssc", name: "Delhi Police Driver", code: "DP", bg: "#dbeafe", fg: "#1e3a8a", visible: true },
+        { id: "ex_ssc_cpo", cat: "ssc", name: "SSC CPO", code: "SSC", bg: "#fee2e2", fg: "#991b1b", visible: true },
+        { id: "ex_ssc_gd", cat: "ssc", name: "SSC GD Constable", code: "SSC", bg: "#fee2e2", fg: "#991b1b", visible: true },
+        { id: "ex_ssc_mts", cat: "ssc", name: "SSC MTS", code: "SSC", bg: "#fee2e2", fg: "#991b1b", visible: true },
+        { id: "ex_ssc_steno", cat: "ssc", name: "SSC Stenographer", code: "SSC", bg: "#fee2e2", fg: "#991b1b", visible: true },
+        { id: "ex_ssc_sel", cat: "ssc", name: "SSC Selection Post", code: "SSC", bg: "#fee2e2", fg: "#991b1b", visible: true },
+        { id: "ex_ib_acio", cat: "ssc", name: "IB ACIO", code: "IB", bg: "#f1f5f9", fg: "#0f172a", visible: true },
+        { id: "ex_ssc_jso", cat: "ssc", name: "SSC JSO", code: "SSC", bg: "#fee2e2", fg: "#991b1b", visible: true },
+        { id: "ex_ssc_jht", cat: "ssc", name: "SSC JHT", code: "SSC", bg: "#fee2e2", fg: "#991b1b", visible: true },
+        { id: "ex_ssc_sa", cat: "ssc", name: "SSC Scientific Assistant", code: "SSC", bg: "#fee2e2", fg: "#991b1b", visible: true },
+        { id: "ex_ib_sa", cat: "ssc", name: "IB Security Assistant & MTS", code: "IB", bg: "#f1f5f9", fg: "#0f172a", visible: true },
+        { id: "ex_ssc_je", cat: "ssc", name: "SSC JE", code: "SSC", bg: "#fee2e2", fg: "#991b1b", visible: true },
+        { id: "ex_rbi_b", cat: "regulatory", name: "RBI Grade B", code: "RBI", bg: "#f1f5f9", fg: "#0f172a", visible: true },
+        { id: "ex_nabard", cat: "regulatory", name: "NABARD Grade A & B", code: "NABARD", bg: "#dcfce7", fg: "#15803d", visible: true },
+        { id: "ex_sebi", cat: "regulatory", name: "SEBI Grade A", code: "SEBI", bg: "#dbeafe", fg: "#1e3a8a", visible: true },
+        { id: "ex_sidbi", cat: "regulatory", name: "SIDBI", code: "SIDBI", bg: "#d1fae5", fg: "#047857", visible: true },
+        { id: "ex_ifsca", cat: "regulatory", name: "IFSCA Grade A", code: "IFSCA", bg: "#f1f5f9", fg: "#1e293b", visible: true },
+        { id: "ex_irdai", cat: "regulatory", name: "IRDAI Assistant Manager", code: "IRDAI", bg: "#dbeafe", fg: "#1d4ed8", visible: true },
+        { id: "ex_rbi_depr", cat: "regulatory", name: "RBI Grade B DEPR", code: "RBI", bg: "#f1f5f9", fg: "#0f172a", visible: true },
+        { id: "ex_nabard_it", cat: "regulatory", name: "NABARD Grade A IT Officer", code: "NABARD", bg: "#dcfce7", fg: "#15803d", visible: true },
+        { id: "ex_pfrda", cat: "regulatory", name: "PFRDA Grade A", code: "PFRDA", bg: "#e0f2fe", fg: "#0369a1", visible: true },
+        { id: "ex_fssai", cat: "regulatory", name: "FSSAI Recruitment Exam", code: "FSSAI", bg: "#f1f5f9", fg: "#334155", visible: true },
+        { id: "ex_nps", cat: "regulatory", name: "NPS Grade A", code: "NPS", bg: "#fef3c7", fg: "#b45309", visible: true },
+        { id: "ex_upsc_cse", cat: "upsc", name: "UPSC CSE", code: "UPSC", bg: "#f1f5f9", fg: "#0f172a", visible: true },
+        { id: "ex_upsc_epfo", cat: "upsc", name: "UPSC EPFO EO", code: "EPFO", bg: "#dbeafe", fg: "#1e40af", visible: true },
+        { id: "ex_uppsc", cat: "upsc", name: "UPPSC PCS", code: "UPPSC", bg: "#f1f5f9", fg: "#1e293b", visible: true },
+        { id: "ex_bpsc_u", cat: "upsc", name: "BPSC PCS", code: "BPSC", bg: "#dbeafe", fg: "#1d4ed8", visible: true },
+        { id: "ex_kas", cat: "upsc", name: "KAS", code: "KAS", bg: "#fef9c3", fg: "#854d0e", visible: true },
+        { id: "ex_tnpsc2", cat: "upsc", name: "TNPSC Group 2", code: "TNPSC", bg: "#dcfce7", fg: "#15803d", visible: true },
+        { id: "ex_tnpsc4", cat: "upsc", name: "TNPSC Group 4", code: "TNPSC", bg: "#dcfce7", fg: "#15803d", visible: true },
+        { id: "ex_apfc", cat: "upsc", name: "UPSC EPFO APFC", code: "EPFO", bg: "#dbeafe", fg: "#1e40af", visible: true },
+        { id: "ex_cat", cat: "mba", name: "CAT", code: "IIM", bg: "#e0e7ff", fg: "#3730a3", visible: true },
+        { id: "ex_iift", cat: "mba", name: "IIFT", code: "IIFT", bg: "#dbeafe", fg: "#1e3a8a", visible: true },
+        { id: "ex_mhcet", cat: "mba", name: "MHCET", code: "CET", bg: "#d1fae5", fg: "#047857", visible: true },
+        { id: "ex_nmat", cat: "mba", name: "NMAT", code: "NMAT", bg: "#f1f5f9", fg: "#0f172a", visible: true },
+        { id: "ex_snap", cat: "mba", name: "SNAP", code: "SNAP", bg: "#fee2e2", fg: "#dc2626", visible: true },
+        { id: "ex_xat", cat: "mba", name: "XAT", code: "XAT", bg: "#dbeafe", fg: "#1e3a8a", visible: true },
+        { id: "ex_tiss", cat: "mba", name: "TISSNET Exam", code: "TISS", bg: "#dcfce7", fg: "#15803d", visible: true },
+        { id: "ex_cmat", cat: "mba", name: "CMAT", code: "CMAT", bg: "#fef3c7", fg: "#b45309", visible: true },
+        { id: "ex_rrb_d", cat: "railway", name: "Railway Group D", code: "RRB", bg: "#fee2e2", fg: "#dc2626", visible: true },
+        { id: "ex_rrb_je", cat: "railway", name: "Railway RRB JE", code: "RRB", bg: "#fee2e2", fg: "#dc2626", visible: true },
+        { id: "ex_rrb_alp", cat: "railway", name: "Railways RRB ALP", code: "RRB", bg: "#fee2e2", fg: "#dc2626", visible: true },
+        { id: "ex_rrb_ntpc", cat: "railway", name: "Railways RRB NTPC", code: "RRB", bg: "#fee2e2", fg: "#dc2626", visible: true },
+        { id: "ex_rpf_si", cat: "railway", name: "Railways RPF SI", code: "RPF", bg: "#fee2e2", fg: "#dc2626", visible: true },
+        { id: "ex_rpf_c", cat: "railway", name: "Railways RPF Constable", code: "RPF", bg: "#fee2e2", fg: "#dc2626", visible: true },
+        { id: "ex_rrb_sc", cat: "railway", name: "RRB Section Controller", code: "RRB", bg: "#fee2e2", fg: "#dc2626", visible: true },
+        { id: "ex_rrb_tech", cat: "railway", name: "Railway RRB Technician", code: "RRB", bg: "#fee2e2", fg: "#dc2626", visible: true },
+        { id: "ex_ugc", cat: "teaching", name: "UGC NET", code: "UGC", bg: "#fce7f3", fg: "#be185d", visible: true },
+        { id: "ex_ctet", cat: "teaching", name: "CTET", code: "CTET", bg: "#dcfce7", fg: "#15803d", visible: true },
+        { id: "ex_afcat", cat: "defence", name: "AFCAT", code: "IAF", bg: "#dbeafe", fg: "#0284c7", visible: true },
+        { id: "ex_cds", cat: "defence", name: "UPSC CDS Exam", code: "CDS", bg: "#f1f5f9", fg: "#1e293b", visible: true },
+        { id: "ex_agniveer", cat: "defence", name: "Agniveer Recruitment", code: "ARMY", bg: "#dcfce7", fg: "#15803d", visible: true },
+        { id: "ex_army_ag", cat: "defence", name: "Indian Army Agniveer", code: "ARMY", bg: "#dcfce7", fg: "#15803d", visible: true }
+    ],
+    founderProfile: {
+        name: "Kumar Rustam",
+        role: "Founder & CEO, PYPTEST",
+        imageUrl: "",
+        pages: [
+            {
+                title: "Founder's Note • Page 1",
+                body: "गाँव और छोटे शहरों में सपने हमेशा संसाधनों से बड़े होते हैं। न सही मार्गदर्शन, न महंगी कोचिंग—बस एक ही विश्वास कि अगर सही दिशा और असली प्रश्न पत्र मिल जाएं, तो हर विद्यार्थी सफलता पा सकता है।<br><br><strong>PYPTEST</strong> की शुरुआत इसी उद्देश्य से हुई है कि भारत के हर छात्र को बिना किसी आर्थिक बाधा के सर्वोत्तम Previous Year Papers और Mock Tests मिल सकें।"
+            },
+            {
+                title: "Our Mission • Page 2",
+                body: "सिर्फ़ एक वेबसाइट बनाने से बढ़कर, हम उन लाखों अभ्यर्थियों के लिए एक स्पष्ट रास्ता बना रहे हैं जो दिन-रात मेहनत करते हैं लेकिन यह नहीं समझ पाते कि परीक्षा का असली पैटर्न क्या है।<br><br>हर प्रश्न पत्र की सटीक हिंदी और अंग्रेजी व्याख्या के साथ, <strong>PYPTEST</strong> हर उस छात्र के साथ खड़ा है जो कहता है—<em>'मैं तैयार हूँ, बस सही रास्ता दिखा दो।'</em>"
+            }
+        ]
+    }
+};
+
+async function loadMasterConfig() {
+    try {
+        const res = await fetch('/api/settings');
+        if (res.ok) {
+            const cloudData = await res.json();
+            if (cloudData && cloudData.categories) return cloudData;
+        }
+    } catch (e) {}
+    const local = localStorage.getItem('pyptest_saved_config');
+    return local ? JSON.parse(local) : defaultSiteConfig;
+}

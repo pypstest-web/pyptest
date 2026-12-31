@@ -1,3 +1,5 @@
+/* PYPTEST - Complete Theme Engine (6 Adaptive Color Themes, Night Mode, Contrast Shadows & Responsive Layout) */
+
 :root {
     --bg-main: #f0f7ff;
     --bg-header: #f7fbff;
@@ -7,141 +9,343 @@
     --accent-soft: #e0f2fe;
     --text-main: #0f172a;
     --text-sub: #475569;
-    --card-shadow: 0 6px 16px rgba(15, 23, 42, 0.13), 0 2px 4px rgba(15, 23, 42, 0.07);
+    --card-shadow: 0 6px 16px rgba(15, 23, 42, 0.14), 0 2px 4px rgba(15, 23, 42, 0.08);
     --footer-bg: #e6f2ff;
     --watermark: #d2e7ff;
 }
 
 /* 2. Pure White Theme */
 body.theme-white {
-    --bg-main: #f8fafc; --bg-header: #ffffff; --bg-card: #ffffff;
-    --border-col: #e2e8f0; --accent: #0284c7; --accent-soft: #f1f5f9;
-    --text-main: #0f172a; --text-sub: #475569;
-    --card-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
-    --footer-bg: #f1f5f9; --watermark: #e2e8f0;
+    --bg-main: #f8fafc;
+    --bg-header: #ffffff;
+    --bg-card: #ffffff;
+    --border-col: #e2e8f0;
+    --accent: #0284c7;
+    --accent-soft: #f1f5f9;
+    --text-main: #0f172a;
+    --text-sub: #475569;
+    --card-shadow: 0 6px 18px rgba(15, 23, 42, 0.15);
+    --footer-bg: #f1f5f9;
+    --watermark: #e2e8f0;
 }
 
 /* 3. Soft Pink Theme (Deep Plum Contrast Shadow) */
 body.theme-pink {
-    --bg-main: #fff1f5; --bg-header: #fff8fa; --bg-card: #ffffff;
-    --border-col: #fecdd3; --accent: #e11d48; --accent-soft: #ffe4e6;
-    --text-main: #1f1218; --text-sub: #6b4c57;
-    --card-shadow: 0 6px 18px rgba(136, 19, 55, 0.16), 0 2px 5px rgba(136, 19, 55, 0.08);
-    --footer-bg: #ffe4e6; --watermark: #fecdd3;
+    --bg-main: #fff1f5;
+    --bg-header: #fff8fa;
+    --bg-card: #ffffff;
+    --border-col: #fecdd3;
+    --accent: #e11d48;
+    --accent-soft: #ffe4e6;
+    --text-main: #1f1218;
+    --text-sub: #6b4c57;
+    --card-shadow: 0 6px 18px rgba(136, 19, 55, 0.17), 0 2px 5px rgba(136, 19, 55, 0.09);
+    --footer-bg: #ffe4e6;
+    --watermark: #fecdd3;
 }
 
 /* 4. Soft Mint Green Theme (Deep Emerald Contrast Shadow) */
 body.theme-green {
-    --bg-main: #f0fdf4; --bg-header: #f7fef9; --bg-card: #ffffff;
-    --border-col: #bbf7d0; --accent: #16a34a; --accent-soft: #dcfce7;
-    --text-main: #0f2419; --text-sub: #476354;
-    --card-shadow: 0 6px 18px rgba(6, 78, 59, 0.16), 0 2px 5px rgba(6, 78, 59, 0.08);
-    --footer-bg: #dcfce7; --watermark: #bbf7d0;
+    --bg-main: #f0fdf4;
+    --bg-header: #f7fef9;
+    --bg-card: #ffffff;
+    --border-col: #bbf7d0;
+    --accent: #16a34a;
+    --accent-soft: #dcfce7;
+    --text-main: #0f2419;
+    --text-sub: #476354;
+    --card-shadow: 0 6px 18px rgba(6, 78, 59, 0.17), 0 2px 5px rgba(6, 78, 59, 0.09);
+    --footer-bg: #dcfce7;
+    --watermark: #bbf7d0;
 }
 
 /* 5. Soft Cream Theme (Deep Espresso Contrast Shadow) */
 body.theme-cream {
-    --bg-main: #fefce8; --bg-header: #fefdf3; --bg-card: #ffffff;
-    --border-col: #fde68a; --accent: #d97706; --accent-soft: #fef3c7;
-    --text-main: #271c0c; --text-sub: #6b583e;
-    --card-shadow: 0 6px 18px rgba(120, 53, 15, 0.16), 0 2px 5px rgba(120, 53, 15, 0.08);
-    --footer-bg: #fef3c7; --watermark: #fde68a;
+    --bg-main: #fefce8;
+    --bg-header: #fefdf3;
+    --bg-card: #ffffff;
+    --border-col: #fde68a;
+    --accent: #d97706;
+    --accent-soft: #fef3c7;
+    --text-main: #271c0c;
+    --text-sub: #6b583e;
+    --card-shadow: 0 6px 18px rgba(120, 53, 15, 0.17), 0 2px 5px rgba(120, 53, 15, 0.09);
+    --footer-bg: #fef3c7;
+    --watermark: #fde68a;
 }
 
-/* 6. Night Mode (Sky Glow Contrast Shadow) */
+/* 6. Night Mode / Dark Theme (Sky Glow Contrast Shadow) */
 body.theme-night {
-    --bg-main: #0b1120; --bg-header: #111827; --bg-card: #151e32;
-    --border-col: #1e293b; --accent: #38bdf8; --accent-soft: #1e293b;
-    --text-main: #f8fafc; --text-sub: #cbd5e1;
-    --card-shadow: 0 6px 20px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(56, 189, 248, 0.18);
-    --footer-bg: #080d19; --watermark: #162033;
+    --bg-main: #0b1120;
+    --bg-header: #111827;
+    --bg-card: #151e32;
+    --border-col: #1e293b;
+    --accent: #38bdf8;
+    --accent-soft: #1e293b;
+    --text-main: #f8fafc;
+    --text-sub: #cbd5e1;
+    --card-shadow: 0 6px 20px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(56, 189, 248, 0.2);
+    --footer-bg: #080d19;
+    --watermark: #162033;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-body { background: var(--bg-main); color: var(--text-main); overflow-x: hidden; line-height: 1.5; transition: all 0.3s ease; }
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
 
+body {
+    background: var(--bg-main);
+    color: var(--text-main);
+    overflow-x: hidden;
+    line-height: 1.5;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Sticky Top Header */
 header {
-    background: var(--bg-header); border-bottom: 1px solid var(--border-col);
-    padding: 10px 16px; display: flex; align-items: center; justify-content: space-between;
-    gap: 10px; position: sticky; top: 0; z-index: 200;
+    background: var(--bg-header);
+    border-bottom: 1px solid var(--border-col);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 200;
 }
-.left-nav { display: flex; align-items: center; gap: 8px; }
-.menu-btn { font-size: 21px; background: none; border: none; cursor: pointer; color: var(--text-main); }
-.logo { font-size: 20px; font-weight: 900; color: var(--text-main); text-decoration: none; text-transform: uppercase; }
-.logo span { color: var(--accent); }
+
+.left-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.menu-btn {
+    font-size: 21px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-main);
+    padding: 2px 4px;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--text-main);
+    text-decoration: none;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+}
+
+.logo span {
+    color: var(--accent);
+}
 
 .search-bar {
-    flex: 1; max-width: 380px; display: flex; align-items: center;
-    border: 1px solid var(--border-col); border-radius: 8px; padding: 7px 12px; background: var(--bg-card);
+    flex: 1;
+    max-width: 380px;
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--border-col);
+    border-radius: 8px;
+    padding: 7px 12px;
+    background: var(--bg-card);
 }
-.search-bar input { width: 100%; border: none; outline: none; font-size: 13px; color: var(--text-main); background: transparent; }
 
-.right-btns { display: flex; align-items: center; gap: 7px; }
+.search-bar input {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 13px;
+    color: var(--text-main);
+    background: transparent;
+}
+
+.right-btns {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
 .btn-install {
-    background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border-col);
-    padding: 5px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
-}
-.btn-login {
-    background: var(--accent); color: #ffffff; border: none;
-    padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--border-col);
+    padding: 5px 9px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
 }
 
-/* Compact & Sleek Split-Pill Language Toggle (E | H) */
-.lang-toggle {
-    position: relative; width: 50px; height: 24px; background: var(--accent-soft);
-    border: 1px solid var(--border-col); border-radius: 6px; display: inline-flex;
-    align-items: center; justify-content: space-between; padding: 0 7px; cursor: pointer; flex-shrink: 0;
+.btn-login {
+    background: var(--accent);
+    color: #ffffff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
 }
-.lang-toggle span { font-size: 11px; font-weight: 800; z-index: 2; transition: color 0.3s ease; }
+
+/* Compact Split-Pill Language Toggle (E | H) */
+.lang-toggle {
+    position: relative;
+    width: 50px;
+    height: 24px;
+    background: var(--accent-soft);
+    border: 1px solid var(--border-col);
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7px;
+    cursor: pointer;
+    user-select: none;
+    flex-shrink: 0;
+}
+
+.lang-toggle span {
+    font-size: 11px;
+    font-weight: 800;
+    z-index: 2;
+    transition: color 0.3s ease;
+}
+
 .lang-toggle .lbl-e { color: #ffffff; }
 .lang-toggle .lbl-h { color: var(--accent); }
+
 .lang-knob {
-    position: absolute; top: 2px; left: 2px; width: 22px; height: 18px;
-    background: var(--accent); border-radius: 4px; z-index: 1;
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 22px;
+    height: 18px;
+    background: var(--accent);
+    border-radius: 4px;
+    z-index: 1;
     transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
+
 .lang-toggle.hindi-active .lang-knob { transform: translateX(22px) rotateY(180deg); }
 .lang-toggle.hindi-active .lbl-e { color: var(--accent); }
 .lang-toggle.hindi-active .lbl-h { color: #ffffff; }
 
-/* Theme Color Swatches in Sidebar */
-.theme-swatches { display: flex; align-items: center; gap: 10px; padding: 8px 18px 14px; }
-.swatch-btn {
-    width: 24px; height: 24px; border-radius: 50%; border: 2px solid #475569;
-    cursor: pointer; transition: transform 0.2s;
+/* Theme Color Swatches & Night Toggle inside Sidebar */
+.theme-swatches {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 18px 12px;
 }
-.swatch-btn.active { transform: scale(1.2); border-color: #38bdf8; box-shadow: 0 0 0 2px #0f172a; }
+
+.swatch-btn {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid #64748b;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.swatch-btn.active {
+    transform: scale(1.22);
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 2px #0f172a;
+}
 
 /* Adaptive Cards & Contrast Shadows */
-.ob-title, .tb-header h2, .tb-title, .vision-heading, .founder-name, .faq-sec h2, .faq-q, .f-col h4 { color: var(--text-main); }
-.vision-heading span, .faq-sec h2 span, .tb-lang { color: var(--accent); }
-.ob-tab { background: var(--bg-card); border-color: var(--border-col); color: var(--text-sub); }
-.ob-tab.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
-.ob-card, .tb-card, .note-card, .faq-item {
-    background: var(--bg-card) !important; border-color: var(--border-col) !important;
+.ob-title,
+.tb-header h2,
+.tb-title,
+.vision-heading,
+.founder-name,
+.faq-sec h2,
+.faq-q,
+.f-col h4 {
+    color: var(--text-main);
+}
+
+.vision-heading span,
+.faq-sec h2 span,
+.tb-lang {
+    color: var(--accent);
+}
+
+.ob-tab {
+    background: var(--bg-card);
+    border-color: var(--border-col);
+    color: var(--text-sub);
+}
+
+.ob-tab.active {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+}
+
+.ob-card,
+.tb-card,
+.note-card,
+.faq-item {
+    background: var(--bg-card) !important;
+    border-color: var(--border-col) !important;
     box-shadow: var(--card-shadow) !important;
 }
-.ob-card:hover, .tb-card:hover { transform: translateY(-3px); border-color: var(--accent) !important; }
-.ob-card span, .note-text, .faq-a, .tb-total { color: var(--text-sub); }
-.note-back-card { background: var(--accent-soft); border-color: var(--border-col); }
-footer { background: var(--footer-bg); border-top-color: var(--border-col); }
-.giant-watermark { color: var(--watermark); }
+
+.ob-card:hover,
+.tb-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent) !important;
+}
+
+.ob-card span,
+.note-text,
+.faq-a,
+.tb-total {
+    color: var(--text-sub);
+}
+
+.note-back-card {
+    background: var(--accent-soft);
+    border-color: var(--border-col);
+}
+
+footer {
+    background: var(--footer-bg);
+    border-top-color: var(--border-col);
+}
+
+.giant-watermark {
+    color: var(--watermark);
+}
+
 body.theme-night .founder-real-sign svg { stroke: #f8fafc; }
 body.theme-night .founder-real-sign circle { fill: #f8fafc; }
 
+/* Responsive Breakpoints (Phone, Tablet, PC, Large TV) */
 @media (max-width: 640px) {
     header { flex-wrap: wrap; padding: 9px 12px; gap: 8px; }
     .logo { font-size: 18px; }
     .search-bar { order: 3; width: 100%; max-width: 100%; }
 }
-.container { max-width: 1060px; margin: 0 auto; padding: 20px 16px; }
-        <div class="sb-group">DISPLAY & THEME</div>
-        <div class="theme-swatches">
-            <button class="swatch-btn active" id="sw-blue" style="background:#bae0fd;" onclick="setSiteTheme('blue')" title="Sky Blue"></button>
-            <button class="swatch-btn" id="sw-white" style="background:#ffffff;" onclick="setSiteTheme('white')" title="Pure White"></button>
-            <button class="swatch-btn" id="sw-pink" style="background:#fda4af;" onclick="setSiteTheme('pink')" title="Soft Pink"></button>
-            <button class="swatch-btn" id="sw-green" style="background:#86efac;" onclick="setSiteTheme('green')" title="Soft Green"></button>
-            <button class="swatch-btn" id="sw-cream" style="background:#fde047;" onclick="setSiteTheme('cream')" title="Soft Cream"></button>
-            <button class="swatch-btn" id="sw-night" style="background:#0f172a;" onclick="setSiteTheme('night')" title="Night Mode"></button>
-        </div>
 
+.container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 20px 16px;
+}
+
+@media (min-width: 1441px) {
+    .container { max-width: 1380px; }
+    .ob-grid { grid-template-columns: repeat(5, 1fr); }
+}

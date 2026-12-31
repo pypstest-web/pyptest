@@ -20,34 +20,48 @@ html, body {
    1. मोबाइल व्यू (Mobile Phones: 0px - 640px)
    -------------------------------------------------------------------------- */
 @media screen and (max-width: 640px) {
+    
     header {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        height: auto !important;
         padding: 10px 12px !important;
         gap: 8px !important;
-        flex-wrap: wrap !important;
     }
     .left-nav {
+        order: 1 !important;
+        display: flex !important;
+        align-items: center !important;
         gap: 8px !important;
     }
     .logo {
         font-size: 20px !important;
     }
+    .right-btns {
+        order: 2 !important;
+        display: flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+        margin-left: auto !important;
+    }
     .search-bar {
         order: 3 !important;
+        flex: 0 0 100% !important;
         width: 100% !important;
         max-width: 100% !important;
-        margin-top: 4px !important;
+        margin: 2px 0 0 0 !important;
+        display: block !important;
     }
     .search-bar input {
         width: 100% !important;
-        height: 36px !important;
+        height: 38px !important;
         font-size: 13px !important;
-    }
-    .right-btns {
-        margin-left: auto !important;
-        gap: 6px !important;
+        border-radius: 8px !important;
     }
     .btn-install {
-        display: none !important; /* मोबाइल पर जगह बचाने के लिए */
+        display: none !important;
     }
     .btn-login {
         padding: 6px 10px !important;

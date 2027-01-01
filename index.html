@@ -86,6 +86,95 @@
         padding: 6px 10px !important;
         font-size: 12px !important;
     }
+    
+        /* 5 रंगों के डॉट्स और Night Mode बटन को टच-रेडी व गोल बनाने के लिए */
+        .sb-display-box, .color-dot, #dayNightBtn {
+            position: relative !important;
+            z-index: 10005 !important;
+            pointer-events: auto !important;
+            touch-action: manipulation !important;
+            cursor: pointer !important;
+        }
+        .color-dot {
+            border-radius: 50% !important;
+            border: 2px solid #ffffff !important;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3) !important;
+            transition: transform 0.2s ease !important;
+        }
+        .color-dot.active {
+            transform: scale(1.25) !important;
+            outline: 2px solid #38bdf8 !important;
+        }
+
+        /* 1. एकदम हल्का नीला (Soft Sky Blue - Default) */
+        body.ui-blue { background-color: #f4f8ff !important; color: #0f172a !important; }
+        body.ui-blue header, body.ui-blue footer { background-color: #ffffff !important; border-color: #dbeafe !important; }
+        body.ui-blue .brand-test, body.ui-blue .logo span, body.ui-blue .sb-logo span,
+        body.ui-blue .vision-heading span, body.ui-blue .faq-sec h2 span, body.ui-blue .note-label { color: #2563eb !important; }
+        body.ui-blue .btn-login, body.ui-blue .ob-tab.active, body.ui-blue .lang-knob { background-color: #2563eb !important; border-color: #2563eb !important; color: #ffffff !important; }
+        body.ui-blue .vision-pill { background-color: #dbeafe !important; color: #1d4ed8 !important; }
+
+        /* 2. एकदम हल्का हरा (Soft Mint Green) */
+        body.ui-green { background-color: #f2fbf5 !important; color: #064e3b !important; }
+        body.ui-green header, body.ui-green footer { background-color: #fafefc !important; border-color: #bbf7d0 !important; }
+        body.ui-green .ob-card, body.ui-green .tb-card, body.ui-green .note-card, body.ui-green .faq-item {
+            background-color: #ffffff !important; border-color: #86efac !important;
+        }
+        body.ui-green .brand-test, body.ui-green .logo span, body.ui-green .sb-logo span,
+        body.ui-green .vision-heading span, body.ui-green .faq-sec h2 span, body.ui-green .note-label { color: #059669 !important; }
+        body.ui-green .btn-login, body.ui-green .ob-tab.active, body.ui-green .lang-knob { background-color: #059669 !important; border-color: #059669 !important; color: #ffffff !important; }
+        body.ui-green .vision-pill { background-color: #dcfce7 !important; color: #047857 !important; }
+
+        /* 3. एकदम हल्का गुलाबी (Soft Blush Pink) */
+        body.ui-pink { background-color: #fdf4f8 !important; color: #500724 !important; }
+        body.ui-pink header, body.ui-pink footer { background-color: #fffafd !important; border-color: #fbcfe8 !important; }
+        body.ui-pink .ob-card, body.ui-pink .tb-card, body.ui-pink .note-card, body.ui-pink .faq-item {
+            background-color: #ffffff !important; border-color: #f9a8d4 !important;
+        }
+        body.ui-pink .brand-test, body.ui-pink .logo span, body.ui-pink .sb-logo span,
+        body.ui-pink .vision-heading span, body.ui-pink .faq-sec h2 span, body.ui-pink .note-label { color: #db2777 !important; }
+        body.ui-pink .btn-login, body.ui-pink .ob-tab.active, body.ui-pink .lang-knob { background-color: #db2777 !important; border-color: #db2777 !important; color: #ffffff !important; }
+        body.ui-pink .vision-pill { background-color: #fce7f3 !important; color: #be185d !important; }
+
+        /* 4. एकदम हल्का पीला (Soft Cream Yellow) */
+        body.ui-yellow { background-color: #fefce8 !important; color: #451a03 !important; }
+        body.ui-yellow header, body.ui-yellow footer { background-color: #fffef5 !important; border-color: #fde047 !important; }
+        body.ui-yellow .ob-card, body.ui-yellow .tb-card, body.ui-yellow .note-card, body.ui-yellow .faq-item {
+            background-color: #ffffff !important; border-color: #facc15 !important;
+        }
+        body.ui-yellow .brand-test, body.ui-yellow .logo span, body.ui-yellow .sb-logo span,
+        body.ui-yellow .vision-heading span, body.ui-yellow .faq-sec h2 span, body.ui-yellow .note-label { color: #b45309 !important; }
+        body.ui-yellow .btn-login, body.ui-yellow .ob-tab.active, body.ui-yellow .lang-knob { background-color: #b45309 !important; border-color: #b45309 !important; color: #ffffff !important; }
+        body.ui-yellow .vision-pill { background-color: #fef3c7 !important; color: #92400e !important; }
+
+        /* 5. एकदम हल्का संतरी (Soft Peach Orange) */
+        body.ui-orange { background-color: #fff7ed !important; color: #431407 !important; }
+        body.ui-orange header, body.ui-orange footer { background-color: #fffbf7 !important; border-color: #fed7aa !important; }
+        body.ui-orange .ob-card, body.ui-orange .tb-card, body.ui-orange .note-card, body.ui-orange .faq-item {
+            background-color: #ffffff !important; border-color: #fdba74 !important;
+        }
+        body.ui-orange .brand-test, body.ui-orange .logo span, body.ui-orange .sb-logo span,
+        body.ui-orange .vision-heading span, body.ui-orange .faq-sec h2 span, body.ui-orange .note-label { color: #ea580c !important; }
+        body.ui-orange .btn-login, body.ui-orange .ob-tab.active, body.ui-orange .lang-knob { background-color: #ea580c !important; border-color: #ea580c !important; color: #ffffff !important; }
+        body.ui-orange .vision-pill { background-color: #ffedd5 !important; color: #c2410c !important; }
+
+        /* 6. डार्क नाइट मोड (Dark Night Mode) */
+        body.ui-dark { background-color: #0f172a !important; color: #f8fafc !important; }
+        body.ui-dark header, body.ui-dark .ob-card,
+        body.ui-dark .tb-card, body.ui-dark .note-card, body.ui-dark .faq-item,
+        body.ui-dark footer { background-color: #1e293b !important; color: #f8fafc !important; border-color: #334155 !important; }
+        body.ui-dark .brand-pyp, body.ui-dark .logo, body.ui-dark .sb-logo,
+        body.ui-dark .ob-title, body.ui-dark .tb-header h2, body.ui-dark .vision-heading,
+        body.ui-dark .faq-sec h2, body.ui-dark .faq-q, body.ui-dark .founder-name,
+        body.ui-dark .note-text, body.ui-dark .tb-title { color: #f8fafc !important; }
+        body.ui-dark .brand-test, body.ui-dark .logo span, body.ui-dark .sb-logo span,
+        body.ui-dark .vision-heading span, body.ui-dark .faq-sec h2 span { color: #60a5fa !important; }
+        body.ui-dark .faq-a, body.ui-dark .founder-role, body.ui-dark .f-col a,
+        body.ui-dark .f-col p { color: #cbd5e1 !important; }
+        body.ui-dark .search-bar input { background-color: #0f172a !important; color: #ffffff !important; border-color: #334155 !important; }
+        body.ui-dark .wm-pyp { color: rgba(255, 255, 255, 0.06) !important; }
+
+    
     </style>
 </head>
 <body>
@@ -437,6 +526,13 @@
                 dnBadge.style.background = isDark ? '#2563eb' : '#e2e8f0';
                 dnBadge.style.color = isDark ? '#ffffff' : '#0f172a';
             }
+            
+            var sb = document.getElementById('sidebar');
+            var ov = document.getElementById('overlay');
+            if (sb) sb.classList.remove('force-open');
+            if (ov) ov.classList.remove('force-open');
+
+            
         }
         function toggleDarkUI() {
             var isCurrentlyDark = document.body.classList.contains('ui-dark');

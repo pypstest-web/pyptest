@@ -542,12 +542,16 @@
     <script>
         (async function syncLiveCatalogToStudentView() {
             try {
-                const liveUrl = 'https://raw.githubusercontent.' + 'com/pyptest-web/pyptest/main/data/live-data.json?t=' + Date.now();
-                const res = await fetch(liveUrl);
-                if (!res.ok) return;
-                const live = await res.json();
+                let live = JSON.parse(localStorage.getItem('pyptest_cloud_state') || 'null');
+                try {
+                    const res = await fetch('data/live-data.json?t=' + Date.now());
+                    if (res.ok) {
+                        const remote = await res.json();
+                        if (remote && remote.customCatalog) live = remote;
+                    }
+                } catch (e) {}
+                if (!live) return;
 
-                /* 1. फाउंडर की फोटो मुख्य पेज पर लगाएं */
                 if (live.founderMedia && live.founderMedia.photo) {
                     const fBox = document.getElementById('founderImgBox');
                     if (fBox) {
@@ -555,7 +559,6 @@
                     }
                 }
 
-                /* 2. कैटेगरी, एग्जाम्स (Enable/Disable) और अपलोड किए गए Logos अपडेट करें */
                 if (live.customCatalog && typeof siteConfig !== 'undefined') {
                     siteConfig.categories = live.customCatalog.categories.map(c => ({
                         id: c.id, name: c.name, nameHi: c.name, visible: c.enabled !== false

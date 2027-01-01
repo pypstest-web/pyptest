@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PYPTEST Master Admin & Team Studio</title>
+    <link rel="stylesheet" href="css/admin.css?v=1">
+</head>
+<body>
+
+    <!-- 1. लॉगिन स्क्रीन -->
+    <div class="login-wrap" id="screenLogin">
+        <div class="login-card">
+            <div style="font-size: 26px; margin-bottom: 4px;"><span class="brand-pyp">PYP</span><span class="brand-test">TEST</span></div>
+            <div style="font-size: 13px; color: #64748b; font-weight: 700; margin-bottom: 12px;">Smart Admin & Team Portal</div>
+            <input type="text" id="loginUser" placeholder="Username (Head Admin: admin)">
+            <input type="password" id="loginPass" placeholder="Password दर्ज करें">
+            <button type="button" class="btn-primary" onclick="handleLogin()">लॉगिन करें</button>
+            <div id="loginErr" style="color:#dc2626; font-size:13px; margin-top:10px; display:none;">गलत यूज़रनेम या पासवर्ड!</div>
+        </div>
+    </div>
+
+    <!-- 2. कैलेंडर हाज़िरी स्क्रीन -->
+    <div class="page-screen" id="screenCalendarGate">
+        <div class="cal-card">
+            <div style="font-size:18px; font-weight:800;" id="calGateTitle">आज की हाज़िरी (Punch-In)</div>
+            <div style="font-size:13px; color:#64748b; margin-top:4px;" id="istClockDisplay">IST Time...</div>
+            <div class="cal-grid" id="gateCalendarGrid"></div>
+            <button type="button" class="btn-primary" id="calActionBtn" onclick="confirmCalendarPunch()">आज की तारीख पर क्लिक करें</button>
+        </div>
+    </div>
+
+    <!-- 3. मुख्य डैशबोर्ड शेल -->
+    <div id="appShell" style="display:none;">
+        <header class="top-bar">
+            <div style="display:flex; align-items:center; gap:8px;">
+                <span style="font-size:18px; cursor:pointer;" onclick="navigatePage('page-hub')"><span class="brand-pyp">PYP</span><span class="brand-test">TEST</span></span>
+                <span id="roleBadgeTop" class="role-pill">HEAD ADMIN</span>
+            </div>
+            <div class="timer-strip" id="liveTimerBox" style="display:none;">
+                <span class="t-pill t-live"><span class="pulse-dot"></span> Live: <b id="tTotalText">0m</b></span>
+                <span class="t-pill t-work">✅ Work: <b id="tWorkText">0m</b></span>
+                <span class="t-pill t-idle">⏸ Idle: <b id="tIdleText">0m</b></span>
+            </div>
+            <button type="button" class="btn-sm btn-red" onclick="openPunchOutGate()">End Shift / Exit</button>
+        </header>
+
+        <div class="container" id="mainWorkspaceContainer">
+            <!-- सभी अलग-अलग पेज यहाँ अपने आप लोड होंगे -->
+        </div>
+    </div>
+
+    <!-- सभी 9 मॉड्यूलर JavaScript फाइलें -->
+    <script src="js/admin-core.js?v=1"></script>
+    <script src="js/admin-auth.js?v=1"></script>
+    <script src="js/admin-timer.js?v=1"></script>
+    <script src="js/admin-live.js?v=1"></script>
+    <script src="js/admin-team.js?v=1"></script>
+    <script src="js/admin-studio.js?v=1"></script>
+    <script src="js/admin-ads.js?v=1"></script>
+    <script src="js/admin-audit.js?v=1"></script>
+</body>
+</html>
+

@@ -99,6 +99,25 @@
         </div>
         <div class="sb-group" data-en="TESTS & LEARN" data-hi="टेस्ट और पढ़ाई">TESTS & LEARN</div>
         <div id="dynamicSidebarItems"></div>
+        
+        <div class="sb-group" style="margin-top: 14px; border-top: 1px solid #e2e8f0; padding-top: 12px;" data-en="DISPLAY & THEME" data-hi="डिस्प्ले और थीम">DISPLAY & THEME</div>
+        <div class="sb-display-box" style="padding: 10px 16px 24px;">
+            <div style="font-size: 12px; font-weight: 600; color: #64748b; margin-bottom: 8px;" data-en="Screen Colors" data-hi="स्क्रीन के रंग">Screen Colors</div>
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px;">
+                <button type="button" class="color-dot active" data-ui="ui-blue" style="background:#93c5fd; width:24px !important; height:24px !important;" onclick="applyScreenUI('ui-blue', this)" title="Soft Blue"></button>
+                <button type="button" class="color-dot" data-ui="ui-green" style="background:#86efac; width:24px !important; height:24px !important;" onclick="applyScreenUI('ui-green', this)" title="Soft Green"></button>
+                <button type="button" class="color-dot" data-ui="ui-pink" style="background:#f9a8d4; width:24px !important; height:24px !important;" onclick="applyScreenUI('ui-pink', this)" title="Soft Pink"></button>
+                <button type="button" class="color-dot" data-ui="ui-yellow" style="background:#fde047; width:24px !important; height:24px !important;" onclick="applyScreenUI('ui-yellow', this)" title="Soft Yellow"></button>
+                <button type="button" class="color-dot" data-ui="ui-orange" style="background:#fdba74; width:24px !important; height:24px !important;" onclick="applyScreenUI('ui-orange', this)" title="Soft Orange"></button>
+            </div>
+            <button type="button" id="dayNightBtn" onclick="toggleDarkUI()" style="width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; border-radius: 10px; border: 1.5px solid #cbd5e1; background: #f8fafc; color: #0f172a; font-size: 13px; font-weight: 700; cursor: pointer;">
+                <span style="display: flex; align-items: center; gap: 9px;" id="dnIconAndText">
+                    <svg viewBox="0 0 24 24" style="width:17px; height:17px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                    <span>Night Mode</span>
+                </span>
+                <span id="dnBadge" style="font-size: 10px; background: #e2e8f0; padding: 2px 7px; border-radius: 6px;">OFF</span>
+            </button>
+        </div>
     </aside>
 
     <header>
@@ -390,7 +409,42 @@
             renderFounderSlide();
         });
         renderFounderSlide();
-    </script>
+    
+        var moonIconSvg = '<svg viewBox="0 0 24 24" style="width:17px; height:17px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+        var sunIconSvg = '<svg viewBox="0 0 24 24" style="width:17px; height:17px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
+        var allUiClasses = ['ui-blue', 'ui-green', 'ui-pink', 'ui-yellow', 'ui-orange', 'ui-dark'];
+        function applyScreenUI(uiClass, dotBtn) {
+            document.body.classList.remove.apply(document.body.classList, allUiClasses);
+            document.body.classList.add(uiClass);
+            localStorage.setItem('pyptest_screen_ui', uiClass);
+            document.querySelectorAll('.color-dot').forEach(function(d) { d.classList.remove('active'); });
+            if (dotBtn) {
+                dotBtn.classList.add('active');
+            } else {
+                var matchDot = document.querySelector('.color-dot[data-ui="' + uiClass + '"]');
+                if (matchDot) matchDot.classList.add('active');
+            }
+            var dnBox = document.getElementById('dnIconAndText');
+            var dnBadge = document.getElementById('dnBadge');
+            var isDark = (uiClass === 'ui-dark');
+            if (dnBox) {
+                dnBox.innerHTML = isDark
+                    ? (sunIconSvg + '<span>Day Mode (Light)</span>')
+                    : (moonIconSvg + '<span>Night Mode (Dark)</span>');
+            }
+            if (dnBadge) {
+                dnBadge.textContent = isDark ? 'ON' : 'OFF';
+                dnBadge.style.background = isDark ? '#2563eb' : '#e2e8f0';
+                dnBadge.style.color = isDark ? '#ffffff' : '#0f172a';
+            }
+        }
+        function toggleDarkUI() {
+            var isCurrentlyDark = document.body.classList.contains('ui-dark');
+            applyScreenUI(isCurrentlyDark ? 'ui-blue' : 'ui-dark');
+        }
+        var savedUI = localStorage.getItem('pyptest_screen_ui') || 'ui-blue';
+        applyScreenUI(savedUI);
+        </script>
 </body>
 </html>
 

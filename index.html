@@ -537,14 +537,13 @@
         }
         var savedUI = localStorage.getItem('pyptest_screen_ui') || 'ui-blue';
         applyScreenUI(savedUI);
-        </script>
-    
+        </script>  
     <script>
         (async function syncLiveCatalogToStudentView() {
             try {
                 let live = JSON.parse(localStorage.getItem('pyptest_cloud_state') || 'null');
                 try {
-                    const res = await fetch('data/live-data.json?t=' + Date.now());
+                    const res = await fetch('https://raw.githubusercontent.' + 'com/pyptest-web/pyptest/main/data/live-data.json?t=' + Date.now());
                     if (res.ok) {
                         const remote = await res.json();
                         if (remote && remote.customCatalog) live = remote;
@@ -568,6 +567,10 @@
                         logo: e.logo || '', bg: '#dbeafe', fg: '#1d4ed8', visible: e.enabled !== false
                     }));
                     if (typeof renderExamCategories === 'function') renderExamCategories();
+                    if (typeof renderExamCards === 'function') {
+                        const firstCat = siteConfig.categories.find(x => x.visible);
+                        renderExamCards(firstCat ? firstCat.id : 'bihar');
+                    }
                 }
             } catch (err) {}
         })();

@@ -5,10 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PYPTEST.COM - Previous Year Papers, Mock Tests & Live Quizzes</title>
-    <link rel="stylesheet" href="css/theme.css">
-    <link rel="stylesheet" href="css/sidebar.css">
-    <link rel="stylesheet" href="css/sections.css">
-    <link rel="stylesheet" href="css/responsive.css">
+    
+    <link rel="stylesheet" href="css/theme.css?v=4">
+    <link rel="stylesheet" href="css/sidebar.css?v=4">
+    <link rel="stylesheet" href="css/sections.css?v=4">
+    <link rel="stylesheet" href="css/responsive.css?v=4">
+
+
     <style>
         .brand-pyp { color: #000000 !important; font-weight: 800 !important; }
         .brand-test { color: #2563eb !important; font-weight: 800 !important; }
@@ -22,7 +25,21 @@
             user-select: none;
         }
         .nav-arrow { z-index: 30 !important; }
-        .faq-item.open .faq-a { display: block !important; }     
+        .faq-item.open .faq-a { display: block !important; }   
+        
+        .sidebar.force-open {
+            left: 0px !important;
+            transform: translateX(0px) !important;
+            display: block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            z-index: 9999 !important;
+        }
+        .overlay.force-open {
+            display: block !important;
+            opacity: 1 !important;
+            z-index: 9998 !important;
+        }
     header {
         display: flex !important;
         flex-wrap: wrap !important;
@@ -73,11 +90,12 @@
 </head>
 <body>
 
-    <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+    
+    <div class="overlay" id="overlay" onclick="document.getElementById('sidebar').classList.remove('force-open'); this.classList.remove('force-open');"></div>
     <aside class="sidebar" id="sidebar">
         <div class="sb-header">
             <a href="#" class="sb-logo">PYP<span>TEST</span></a>
-            <button class="close-btn" onclick="toggleMenu()">X</button>
+            <button class="close-btn" onclick="document.getElementById('sidebar').classList.remove('force-open'); document.getElementById('overlay').classList.remove('force-open');">X</button>
         </div>
         <div class="sb-group" data-en="TESTS & LEARN" data-hi="टेस्ट और पढ़ाई">TESTS & LEARN</div>
         <div id="dynamicSidebarItems"></div>
@@ -85,7 +103,7 @@
 
     <header>
         <div class="left-nav">
-            <button class="menu-btn" onclick="toggleMenu()">☰</button>
+            <button class="menu-btn" onclick="document.getElementById('sidebar').classList.add('force-open'); document.getElementById('overlay').classList.add('force-open');">☰</button>
             <a href="#" class="logo">PYP<span>TEST</span></a>
         </div>
         <div class="search-bar" id="searchBarBox">
@@ -101,6 +119,8 @@
             <button class="btn-login" id="btnLogin" data-en="Login / Signup" data-hi="लॉगिन / साइनअप">Login / Signup</button>
         </div>
     </header>
+
+
 
     <div class="container">
 

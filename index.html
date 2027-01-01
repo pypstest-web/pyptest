@@ -538,6 +538,7 @@
         var savedUI = localStorage.getItem('pyptest_screen_ui') || 'ui-blue';
         applyScreenUI(savedUI);
         </script>  
+    
     <script>
         (async function syncLiveCatalogToStudentView() {
             try {
@@ -551,31 +552,41 @@
                 } catch (e) {}
                 if (!live) return;
 
-                if (live.founderMedia && live.founderMedia.photo) {
-                    const fBox = document.getElementById('founderImgBox');
-                    if (fBox) {
-                        fBox.innerHTML = `<img src="${live.founderMedia.photo}" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">`;
+                function applyLiveNow() {
+                    if (live.founderMedia && live.founderMedia.photo) {
+                        const fBox = document.getElementById('founderImgBox');
+                        if (fBox && !fBox.querySelector('img')) {
+                            fBox.innerHTML = `<img src="${live.founderMedia.photo}" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">`;
+                        }
                     }
-                }
+                    if (live.customCatalog) {
+                        const mappedCats = live.customCatalog.categories.map(c => ({
+                            id: c.id, name: c.name, nameHi: c.name, visible: c.enabled !== false
+                        }));
+                        const mappedExams = live.customCatalog.exams.map(e => ({
+                            id: e.id, cat: e.cat, code: e.code, name: e.name, nameHi: e.name,
+                            logo: e.logo || '', bg: '#dbeafe', fg: '#1d4ed8', visible: e.enabled !== false
+                        }));
 
-                if (live.customCatalog && typeof siteConfig !== 'undefined') {                    
-if (typeof defaultSiteConfig !== 'undefined') {
-    defaultSiteConfig.categories = siteConfig.categories;
-    defaultSiteConfig.exams = siteConfig.exams;
-}                  
-                    siteConfig.categories = live.customCatalog.categories.map(c => ({
-                        id: c.id, name: c.name, nameHi: c.name, visible: c.enabled !== false
-                    }));
-                    siteConfig.exams = live.customCatalog.exams.map(e => ({
-                        id: e.id, cat: e.cat, code: e.code, name: e.name, nameHi: e.name,
-                        logo: e.logo || '', bg: '#dbeafe', fg: '#1d4ed8', visible: e.enabled !== false
-                    }));
-                    if (typeof renderExamCategories === 'function') renderExamCategories();
-                    if (typeof renderExamCards === 'function') {
-                        const firstCat = siteConfig.categories.find(x => x.visible);
-                        renderExamCards(firstCat ? firstCat.id : 'bihar');
+                        if (typeof defaultSiteConfig !== 'undefined') {
+                            defaultSiteConfig.categories = mappedCats;
+                            defaultSiteConfig.exams = mappedExams;
+                        }
+                        if (typeof siteConfig !== 'undefined' && siteConfig) {
+                            siteConfig.categories = mappedCats;
+                            siteConfig.exams = mappedExams;
+                        }
+                        if (typeof renderExamCategories === 'function') renderExamCategories();
+                        if (typeof renderExamCards === 'function') {
+                            const activeTab = document.querySelector('.cat-pill.active');
+                            const firstCat = mappedCats.find(x => x.visible);
+                            renderExamCards(activeTab ? activeTab.dataset.cat : (firstCat ? firstCat.id : 'bihar'));
+                        }
                     }
                 }
+                applyLiveNow();
+                setTimeout(applyLiveNow, 400);
+                setTimeout(applyLiveNow, 1200);
             } catch (err) {}
         })();
     </script>

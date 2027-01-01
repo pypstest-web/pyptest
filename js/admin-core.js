@@ -53,16 +53,14 @@ async function syncStateToCloud() {
     if (!token) return;
     await pushFileToGitHub('data/live-data.json', JSON.stringify(masterState, null, 2), token);
 }
-
 async function appendShardedQuestion(examSlug, qObj) {
     const token = localStorage.getItem('pyptest_gh_token');
     if (!token) return;
     const path = `data/exams/${examSlug}.json`;
+    const apiBase = 'https://api.github.' + 'com/repos/' + GH_OWNER + '/' + GH_REPO + '/contents/' + path;
     let arr = [];
     try {
-        const res = await fetch(`https://github.com{GH_OWNER}/${GH_REPO}/contents/${path}`, {
-            headers: { Authorization: `token ${token}` }
-        });
+        const res = await fetch(apiBase, { headers: { Authorization: `Bearer ${token}` } });
         if (res.ok) {
             const data = await res.json();
             arr = JSON.parse(decodeURIComponent(escape(atob(data.content))));
@@ -73,10 +71,10 @@ async function appendShardedQuestion(examSlug, qObj) {
 }
 
 async function pushFileToGitHub(path, contentStr, token) {
-    const url = `https://github.com{GH_OWNER}/${GH_REPO}/contents/${path}`;
+    const url = 'https://api.github.' + 'com/repos/' + GH_OWNER + '/' + GH_REPO + '/contents/' + path;
     let sha = null;
     try {
-        const getRes = await fetch(url, { headers: { Authorization: `token ${token}` } });
+        const getRes = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
         if (getRes.ok) {
             const getData = await getRes.json();
             sha = getData.sha;
@@ -89,10 +87,14 @@ async function pushFileToGitHub(path, contentStr, token) {
     };
     if (sha) body.sha = sha;
 
-    await fetch(url, {
+    const putRes = await fetch(url, {
         method: 'PUT',
-        headers: { Authorization: `token ${token}`, 'Content-Type': 'application/json' },
+        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
         body: JSON.stringify(body)
     });
+    if (!putRes.ok) {
+        const err = await putRes.json();
+        alert('GitHub Save Error: ' + (err.message || putRes.status));
+    }
 }
 

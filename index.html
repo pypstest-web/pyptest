@@ -558,7 +558,11 @@
                     }
                 }
 
-                if (live.customCatalog && typeof siteConfig !== 'undefined') {
+                if (live.customCatalog && typeof siteConfig !== 'undefined') {                    
+if (typeof defaultSiteConfig !== 'undefined') {
+    defaultSiteConfig.categories = siteConfig.categories;
+    defaultSiteConfig.exams = siteConfig.exams;
+}                  
                     siteConfig.categories = live.customCatalog.categories.map(c => ({
                         id: c.id, name: c.name, nameHi: c.name, visible: c.enabled !== false
                     }));

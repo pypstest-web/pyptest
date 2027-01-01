@@ -137,7 +137,10 @@ function renderExamCards(catId) {
     const visibleExams = siteConfig.exams.filter(ex => ex.cat === catId && ex.visible);
     grid.innerHTML = visibleExams.map(ex => `
         <a href="#sec-testseries" class="ob-card">
-            <div class="ob-emblem" style="background:${ex.bg}; color:${ex.fg};">${ex.code}</div>
+            
+<div class="ob-emblem" style="background:${ex.bg}; color:${ex.fg}; overflow:hidden;">${ex.logo ? `<img src="${ex.logo}" style="width:100%; height:100%; object-fit:cover; border-radius:50%;">` : ex.code}</div>
+
+
             <span>${(currentLang === 'hi' && ex.nameHi) ? ex.nameHi : ex.name}</span>
         </a>
     `).join('');

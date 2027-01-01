@@ -525,14 +525,11 @@
                 dnBadge.textContent = isDark ? 'ON' : 'OFF';
                 dnBadge.style.background = isDark ? '#2563eb' : '#e2e8f0';
                 dnBadge.style.color = isDark ? '#ffffff' : '#0f172a';
-            }
-            
+            }           
             var sb = document.getElementById('sidebar');
             var ov = document.getElementById('overlay');
             if (sb) sb.classList.remove('force-open');
-            if (ov) ov.classList.remove('force-open');
-
-            
+            if (ov) ov.classList.remove('force-open');           
         }
         function toggleDarkUI() {
             var isCurrentlyDark = document.body.classList.contains('ui-dark');
@@ -545,11 +542,12 @@
     <script>
         (async function syncLiveCatalogToStudentView() {
             try {
-                const res = await fetch('https://githubusercontent.com' + Date.now());
+                const liveUrl = 'https://githubusercontent.com' + 'pyptest-web/pyptest/main/data/live-data.json?t=' + Date.now();
+                const res = await fetch(liveUrl);
                 if (!res.ok) return;
                 const live = await res.json();
 
-                /* 1. फाउंडर की नई फोटो मुख्य पेज पर लगाएं */
+                /* 1. फाउंडर की फोटो मुख्य पेज पर लगाएं */
                 if (live.founderMedia && live.founderMedia.photo) {
                     const fBox = document.getElementById('founderImgBox');
                     if (fBox) {
@@ -557,17 +555,16 @@
                     }
                 }
 
-                /* 2. मुख्य कैटेगरी और एग्जाम्स (Enable/Disable + नए Logos) अपडेट करें */
-                if (live.customCatalog && typeof defaultSiteConfig !== 'undefined') {
-                    defaultSiteConfig.categories = live.customCatalog.categories.map(c => ({
+                /* 2. कैटेगरी, एग्जाम्स (Enable/Disable) और अपलोड किए गए Logos अपडेट करें */
+                if (live.customCatalog && typeof siteConfig !== 'undefined') {
+                    siteConfig.categories = live.customCatalog.categories.map(c => ({
                         id: c.id, name: c.name, nameHi: c.name, visible: c.enabled !== false
                     }));
-                    defaultSiteConfig.exams = live.customCatalog.exams.map(e => ({
+                    siteConfig.exams = live.customCatalog.exams.map(e => ({
                         id: e.id, cat: e.cat, code: e.code, name: e.name, nameHi: e.name,
                         logo: e.logo || '', bg: '#dbeafe', fg: '#1d4ed8', visible: e.enabled !== false
                     }));
-                    if (typeof renderCategories === 'function') renderCategories();
-                    if (typeof renderExams === 'function') renderExams(defaultSiteConfig.categories.find(x => x.visible)?.id || 'bihar');
+                    if (typeof renderExamCategories === 'function') renderExamCategories();
                 }
             } catch (err) {}
         })();

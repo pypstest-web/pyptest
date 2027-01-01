@@ -542,7 +542,7 @@
     <script>
         (async function syncLiveCatalogToStudentView() {
             try {
-                const liveUrl = 'https://githubusercontent.com' + 'pyptest-web/pyptest/main/data/live-data.json?t=' + Date.now();
+                const liveUrl = 'https://raw.githubusercontent.' + 'com/pyptest-web/pyptest/main/data/live-data.json?t=' + Date.now();
                 const res = await fetch(liveUrl);
                 if (!res.ok) return;
                 const live = await res.json();

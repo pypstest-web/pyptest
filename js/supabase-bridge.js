@@ -1,4 +1,4 @@
-/* PYPTEST - Complete Supabase Database Bridge (js/supabase-bridge.js) */
+/* PYPTEST - Fixed Supabase Upsert Bridge (js/supabase-bridge.js) */
 (function () {
     const SB_HOST = "ivdocoxvlatzgufvlwua.supabase.co";
     const SB_URL = "https://" + SB_HOST + "/rest/v1/site_settings";
@@ -27,8 +27,8 @@
 
             if (method === "POST") {
                 const cfg = JSON.parse(init.body || "{}");
-                headers["Prefer"] = "resolution=merge-duplicates";
-                const res = await origFetch(SB_URL, {
+                headers["Prefer"] = "resolution=merge-duplicates,return=representation";
+                const res = await origFetch(SB_URL + "?on_conflict=id", {
                     method: "POST",
                     headers,
                     body: JSON.stringify([{ id: 1, config: cfg }])

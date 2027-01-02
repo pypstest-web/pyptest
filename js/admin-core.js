@@ -104,7 +104,8 @@ async function pushFileToGitHub(path, contentStr, token) {
     });
     if (!putRes.ok) {
         const err = await putRes.json();
-        alert('GitHub Error: ' + (err.message || putRes.status));
+      
+        alert('GitHub Error (' + putRes.status + '): ' + err.message + ' | URL: ' + url);
     }
 }
 

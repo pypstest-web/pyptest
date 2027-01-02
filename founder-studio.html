@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PYPTEST - Founder & Page Design Studio</title>
+    <link rel="stylesheet" href="css/founder-studio.css?v=2">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background: #0f172a; color: #f8fafc; padding-bottom: 90px; }
+        .top-bar { background: #1e293b; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #334155; position: sticky; top: 0; z-index: 100; }
+        .top-bar h1 { font-size: 16px; font-weight: 800; color: #38bdf8; }
+        .btn-back { background: #334155; color: #f8fafc; text-decoration: none; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+        .wrap { max-width: 920px; margin: 0 auto; padding: 14px; }
+        .preview-box { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 14px; margin-bottom: 16px; }
+        .preview-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 12px; color: #94a3b8; font-weight: 700; }
+        .lang-pill { background: #0284c7; color: #fff; border: none; padding: 4px 10px; border-radius: 5px; font-size: 11px; font-weight: 700; cursor: pointer; }
+        .panel { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+        .panel h2 { font-size: 14px; color: #38bdf8; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        label { display: block; font-size: 12px; color: #cbd5e1; margin-bottom: 5px; font-weight: 600; }
+        input[type="text"], textarea, select { width: 100%; background: #0f172a; border: 1px solid #475569; color: #f8fafc; padding: 8px 10px; border-radius: 8px; font-size: 13px; margin-bottom: 10px; }
+        input[type="file"] { font-size: 12px; color: #94a3b8; margin-bottom: 8px; width: 100%; }
+        .tint-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; margin-bottom: 10px; }
+        .tint-dot { height: 28px; border-radius: 8px; border: 2px solid #475569; cursor: pointer; }
+        .tint-dot.active { border-color: #38bdf8; transform: scale(1.12); box-shadow: 0 0 8px #38bdf8; }
+        .shape-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+        .s-btn { background: #0f172a; color: #cbd5e1; border: 1px solid #475569; padding: 6px 10px; border-radius: 6px; font-size: 11.5px; cursor: pointer; }
+        .s-btn.active { background: #0284c7; color: #fff; border-color: #38bdf8; }
+        .page-item { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+        .page-item-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 12.5px; font-weight: 700; color: #38bdf8; }
+        .btn-del { background: #ef4444; color: #fff; border: none; padding: 3px 8px; border-radius: 4px; font-size: 11px; cursor: pointer; }
+        .btn-add { background: #10b981; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; width: 100%; }
+        .save-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #0f172a; border-top: 1px solid #334155; padding: 12px 16px; display: flex; gap: 10px; z-index: 200; }
+        .btn-save { flex: 1; background: #0284c7; color: #fff; border: none; padding: 12px; border-radius: 10px; font-size: 14px; font-weight: 800; cursor: pointer; }
+        .note-head-prev { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px; color: #0284c7; margin-bottom: 10px; }
+        .note-body-prev { font-size: 14.5px; line-height: 1.65; max-width: 72%; }
+        .founder-meta-prev { position: absolute; bottom: 16px; left: 24px; }
+        .founder-meta-prev strong { display: block; font-size: 14px; }
+        .founder-meta-prev span { font-size: 12px; opacity: 0.85; }
+        .nav-dots { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 10px; }
+        .nav-dots button { background: #334155; color: #fff; border: none; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-weight: 800; }
+        @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } .note-body-prev { max-width: 100%; } }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <h1>🎨 Founder & Page Studio</h1>
+        <a href="admin.html" class="btn-back">← Admin Panel</a>
+    </div>
+
+    <div class="wrap">
+        <div class="preview-box">
+            <div class="preview-head">
+                <span>LIVE PREVIEW (फ़ोटो व सिग्नेचर को उंगली से खिसकाएं व कोने से खींचें)</span>
+                <button class="lang-pill" onclick="togglePreviewLang()" id="prevLangBtn">View: English</button>
+            </div>
+
+            <div class="fs-canvas pstyle-1 tint-white" id="liveCanvas">
+                <div class="note-head-prev" id="prevTitle">Founder's Note • Page 1</div>
+                <div class="note-body-prev" id="prevBody"></div>
+
+                <div class="founder-meta-prev">
+                    <strong id="prevName">Kumar Rustam</strong>
+                    <span id="prevRole">Founder & CEO, PYPTEST</span>
+                </div>
+
+                <div class="draggable-box fshape-portrait selected-el" id="dragPhoto" style="right:20px; top:24px; width:96px; height:124px;">
+                    <img id="prevPhotoImg" src="data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='120' height='150'><rect width='100%' height='100%' fill='%230284c7'/><text x='50%' y='54%' font-size='34' font-weight='bold' fill='white' text-anchor='middle' font-family='sans-serif'>KR</text></svg>" alt="Founder">
+                    <div class="resize-handle" data-target="dragPhoto">↘</div>
+                </div>
+
+                <div class="draggable-box sig-box" id="dragSig" style="right:20px; bottom:14px; width:130px; height:44px; display:none;">
+                    <img id="prevSigImg" src="" alt="Signature">
+                    <div class="resize-handle" data-target="dragSig">↘</div>
+                </div>
+            </div>
+
+            <div class="nav-dots">
+                <button onclick="stepPage(-1)">‹</button>
+                <span id="prevCounter" style="font-size:12px; color:#cbd5e1;">Page 1 of 2</span>
+                <button onclick="stepPage(1)">›</button>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>1. Page Style (54 Designs) & Soft Paper Color (16 Tints)</h2>
+            <label>Choose Page Design Style (54 Attractive Styles)</label>
+            <select id="pageStyleSelect" onchange="updateCanvasStyle()"></select>
+
+            <label>Choose Soft Pastel Paper Color (16 Light Tints + Custom)</label>
+            <div class="tint-grid" id="tintGrid"></div>
+            <div style="display:flex; align-items:center; gap:10px;">
+                <label style="margin:0;">Custom Light Color:</label>
+                <input type="color" id="customTintPicker" value="#ffffff" onchange="applyCustomTint(this.value)" style="width:44px; height:28px; border:none; background:none; cursor:pointer;">
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>2. Founder Photo & Original Signature Setup</h2>
+            <div class="grid-2">
+                <div>
+                    <label>Founder Name</label>
+                    <input type="text" id="inpName" value="Kumar Rustam" oninput="syncMeta()">
+                </div>
+                <div>
+                    <label>Role / Designation</label>
+                    <input type="text" id="inpRole" value="Founder & CEO, PYPTEST" oninput="syncMeta()">
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div>
+                    <label>Upload Founder Photo (गैलरी से चुनें)</label>
+                    <input type="file" accept="image/*" onchange="handlePhotoUpload(this)">
+                    <label>Photo Frame Shape</label>
+                    <div class="shape-btns">
+                        <button class="s-btn" onclick="setPhotoShape('fshape-circle', this)">Circle</button>
+                        <button class="s-btn" onclick="setPhotoShape('fshape-rounded', this)">Rounded</button>
+                        <button class="s-btn active" onclick="setPhotoShape('fshape-portrait', this)">Tall Portrait</button>
+                        <button class="s-btn" onclick="setPhotoShape('fshape-arch', this)">Arch Frame</button>
+                        <button class="s-btn" onclick="setPhotoShape('fshape-square', this)">Square</button>
+                    </div>
+                </div>
+                <div>
+                    <label>Upload Signature Photo (सफ़ेद कागज़ पर हस्ताक्षर)</label>
+                    <input type="file" accept="image/*" onchange="handleSigUpload(this)">
+                    <button class="s-btn" style="background:#ef4444; color:#fff; border:none;" onclick="removeSignature()">Remove Signature</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>3. Multiple Pages Writer (English & हिंदी — Unlimited Pages)</h2>
+            <div id="pagesList"></div>
+            <button class="btn-add" onclick="addNewPage()">+ Add New Page (नया पन्ना जोड़ें)</button>
+        </div>
+    </div>
+
+    <div class="save-bar">
+        <button class="btn-save" id="saveBtn" onclick="saveStudioToD1()">💾 Save All Changes to Cloudflare D1</button>
+    </div>
+
+    <script src="js/founder-studio.js?v=1"></script>
+</body>
+</html>

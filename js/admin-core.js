@@ -70,11 +70,17 @@ async function appendShardedQuestion(examSlug, qObj) {
     await pushFileToGitHub(path, JSON.stringify(arr, null, 2), token);
 }
 
+
 async function pushFileToGitHub(path, contentStr, token) {
-    const url = 'https://api.github.' + 'com/repos/' + GH_OWNER + '/' + GH_REPO + '/contents/' + path;
+    const url = 'https://api.github.' + 'com/repos/pyptest-web/pyptest/contents/' + path;
     let sha = null;
     try {
-        const getRes = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
+        const getRes = await fetch(url, {
+            headers: {
+                'Authorization': 'token ' + token,
+                'Accept': 'application/vnd.github.v3+json'
+            }
+        });
         if (getRes.ok) {
             const getData = await getRes.json();
             sha = getData.sha;
@@ -82,19 +88,25 @@ async function pushFileToGitHub(path, contentStr, token) {
     } catch (e) {}
 
     const body = {
-        message: `Auto-update ${path}`,
+        message: 'Auto-update ' + path,
         content: btoa(unescape(encodeURIComponent(contentStr)))
     };
     if (sha) body.sha = sha;
 
     const putRes = await fetch(url, {
         method: 'PUT',
-        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+        headers: {
+            'Authorization': 'token ' + token,
+            'Accept': 'application/vnd.github.v3+json',
+            'Content-Type': 'application/json'
+        },
         body: JSON.stringify(body)
     });
     if (!putRes.ok) {
         const err = await putRes.json();
-        alert('GitHub Save Error: ' + (err.message || putRes.status));
+        alert('GitHub Error: ' + (err.message || putRes.status));
     }
 }
+
+
 

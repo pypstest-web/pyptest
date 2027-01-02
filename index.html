@@ -590,6 +590,78 @@
             } catch (err) {}
         })();
     </script>
+        <link rel="stylesheet" href="css/founder-studio.css?v=3">
+    <script>
+        /* Live Sync Script: Connects Cloudflare D1 Founder Studio to PYPTEST Homepage */
+        (async function syncFounderStudioToHome() {
+            try {
+                const res = await fetch('/api/settings');
+                const data = await res.json();
+                if (!data || !data.founderStudio) return;
+
+                const fs = data.founderStudio;
+                const card = document.querySelector('.note-card');
+                if (!card) return;
+
+                // 1. Apply 54 Page Style & 16 Soft Paper Tint Color
+                card.className = `note-card fs-canvas ${fs.style || 'pstyle-1'} ${fs.tint || 'tint-white'}`;
+                if (fs.customHex) card.style.backgroundColor = fs.customHex;
+
+                // 2. Apply Custom Dragged/Resized Photo
+                if (fs.photoSrc) {
+                    let pBox = document.getElementById('homeCustomPhoto');
+                    if (!pBox) {
+                        pBox = document.createElement('div');
+                        pBox.id = 'homeCustomPhoto';
+                        pBox.className = `draggable-box ${fs.photoShape || 'fshape-portrait'}`;
+                        pBox.innerHTML = `<img src="${fs.photoSrc}" alt="Founder">`;
+                        card.appendChild(pBox);
+                        const oldAv = document.getElementById('founderImgBox');
+                        if (oldAv) oldAv.style.display = 'none';
+                    }
+                    Object.assign(pBox.style, fs.photoBox || {});
+                }
+
+                // 3. Apply Custom Dragged/Resized Transparent Signature
+                if (fs.sigSrc) {
+                    let sBox = document.getElementById('homeCustomSig');
+                    if (!sBox) {
+                        sBox = document.createElement('div');
+                        sBox.id = 'homeCustomSig';
+                        sBox.className = 'draggable-box sig-box';
+                        sBox.innerHTML = `<img src="${fs.sigSrc}" alt="Signature">`;
+                        card.appendChild(sBox);
+                    }
+                    Object.assign(sBox.style, fs.sigBox || {});
+                }
+
+                // 4. Update Name, Role & Unlimited Pages (Hindi & English)
+                const nEl = document.getElementById('founderNameDisplay');
+                const rEl = document.getElementById('founderRoleDisplay');
+                if (nEl && fs.name) nEl.innerText = fs.name;
+                if (rEl && fs.role) rEl.innerHTML = fs.role.replace(/PYPTEST/g, 'PYP<span style="color:var(--accent);font-weight:800;">TEST</span>');
+
+                if (Array.isArray(fs.pages) && fs.pages.length > 0) {
+                    let idx = 0;
+                    const renderHomePages = () => {
+                        const lang = localStorage.getItem('pyptest_lang') || 'en';
+                        const p = fs.pages[idx] || fs.pages[0];
+                        const tEl = document.getElementById('noteTitle');
+                        const bEl = document.getElementById('noteBody');
+                        const cEl = document.getElementById('pageCount');
+                        if (tEl) tEl.innerText = (lang === 'hi') ? p.titleHi : p.titleEn;
+                        if (bEl) bEl.innerHTML = ((lang === 'hi') ? p.bodyHi : p.bodyEn).replace(/PYPTEST/g, 'PYP<span style="color:var(--accent);font-weight:800;">TEST</span>');
+                        if (cEl) cEl.innerText = (lang === 'hi') ? `पृष्ठ ${idx + 1} / ${fs.pages.length}` : `Page ${idx + 1} of ${fs.pages.length}`;
+                    };
+                    window.changeSlide = (dir) => {
+                        idx = (idx + dir + fs.pages.length) % fs.pages.length;
+                        renderHomePages();
+                    };
+                    renderHomePages();
+                }
+            } catch (e) {}
+        })();
+    </script>
 </body>
 </html>
 

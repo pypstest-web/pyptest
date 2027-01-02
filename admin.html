@@ -197,3 +197,28 @@
                     body: JSON.stringify(fullCloudData)
                 });
                 const out = await res.json();
+                                const out = await res.json();
+
+                if (out.success) {
+                    btn.innerText = "✅ Saved! All Controls Live on PYPTEST.COM";
+                    setTimeout(() => { btn.innerText = "💾 Save All Admin Controls to Cloudflare D1"; }, 2500);
+                } else {
+                    alert("Error: " + (out.error || "Save failed"));
+                    btn.innerText = "💾 Save All Admin Controls to Cloudflare D1";
+                }
+            } catch (err) {
+                alert("Network Error: " + err.message);
+                btn.innerText = "💾 Save All Admin Controls to Cloudflare D1";
+            }
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            if (sessionStorage.getItem("pyp_admin_ok") === "1") {
+                document.getElementById("loginScreen").style.display = "none";
+                loadAdminSettings();
+            }
+        });
+    </script>
+</body>
+</html>
+
